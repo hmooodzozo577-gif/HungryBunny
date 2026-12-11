@@ -1,0 +1,62 @@
+{
+  "asset": "HedgeShift",
+  "version": 1,
+  "duration": 1.6,
+  "trigger": "Timer reaches 0 in Maze 1 or Maze 2. In Maze 3 the timer hitting 0 skips this and goes to GAME OVER (play only the chime and Mochi lose clip).",
+  "summary": "Chime and clock shake, Mochi dives into a hole, old hedges sink in a wave from the centre outward, leaf burst, ground and carrot swap while hidden, new hedges rise in the same wave with a little overshoot, Mochi pops out of the new rabbit hole, input unlocks.",
+  "params": {
+    "centre": {"col": 12, "row": 7},
+    "maxRadius": 13.89,
+    "sinkStart": 0.25, "sinkSpread": 0.35, "sinkDuration": 0.25, "sinkDepth": -0.95, "sinkEase": "easeIn",
+    "riseStart": 0.90, "riseSpread": 0.35, "riseDuration": 0.30, "riseEase": "back",
+    "jitterSeconds": 0.06,
+    "wobbleDegrees": 4, "wobbleHz": 20
+  },
+  "formulas": {
+    "radius": "r(col,row) = hypot(col - 12, row - 7) / 13.89   // 0 at the centre tile, 1 at the corners",
+    "jitter": "j(col,row) = ((hash(col,row) mod 1000) / 1000 - 0.5) * 0.06   // +-0.03 s, same value for sink and rise",
+    "sinkStart": "tSink(col,row) = 0.25 + 0.35 * r + j",
+    "sink": "y(t) = lerp(0, -0.95, easeIn(clamp01((t - tSink) / 0.25)))",
+    "riseStart": "tRise(col,row) = 0.90 + 0.35 * r + j",
+    "rise": "y(t) = lerp(-0.95, 0, back(clamp01((t - tRise) / 0.30)))   // back overshoots about 0.09 above rest then settles",
+    "wobble": "rotZ(t) = sin((t - tStart) * 20 * 2pi) * 4 deg * (1 - progress)   // applied only while moving",
+    "skirt": "hedge_shadow scale = 1 - clamp01(-y / 0.95)   // contact shadow fades with the hedge",
+    "lastEvent": "Last hedge finishes sinking at 0.25 + 0.35 + 0.03 + 0.25 = 0.88 s. Last hedge finishes rising at 0.90 + 0.35 + 0.03 + 0.30 = 1.58 s.",
+    "hash": "hash(col,row) = (col * 73856093 xor row * 19349663) mod 1000"
+  },
+  "timeline": [
+    {"t":0.00,"dur":0.00,"track":"game","action":"Lock input, stop timer, stop worried_shake, hide timer urgent state","ease":"-","note":"Timer text shows 00:00"},
+    {"t":0.00,"dur":1.40,"track":"audio","action":"sfx clock_chime (3 strikes, tail fades by 1.4)","ease":"-","note":"Duck music to 40 percent from 0.0 to 0.2, restore at 1.2"},
+    {"t":0.00,"dur":1.00,"track":"GardenClock","action":"Play chime_shake","ease":"see kit_GardenClock.json","note":"Clock is in the side margin, always visible"},
+    {"t":0.00,"dur":0.35,"track":"camera","action":"Shake: amplitude 0.05 tiles, 25 Hz, linear decay to 0","ease":"linear","note":"Screen shake, never rotates the camera"},
+    {"t":0.00,"dur":0.12,"track":"ui","action":"Timer frame flash white then holds red glow until 0.40","ease":"easeOut","note":"See ui_styles timerTick"},
+    {"t":0.05,"dur":0.34,"track":"Mochi","action":"respawn_pop clip segment A (clip time 0.00 to 0.34): squash and dive into a hole opened under Mochi","ease":"per clip","note":"A RabbitHole spawn_flash is placed under Mochi at 0.05 and removed at 0.45"},
+    {"t":0.39,"dur":0.75,"track":"Mochi","action":"Hold hidden (clip time 0.34, scale 0.01)","ease":"-","note":"Teleport event game:teleport_to_start fires at 1.14 together with segment B"},
+    {"t":0.25,"dur":0.63,"track":"HedgeBlock+BorderHedge","action":"Old hedges sink with the wave (formulas.sink)","ease":"easeIn","note":"Start wave at the centre tile (12,7). Hedges also wobble"},
+    {"t":0.30,"dur":0.60,"track":"vfx","action":"leaf_burst ring emitter, radius = 14 * clamp01((t - 0.25) / 0.63)","ease":"linear","note":"Leaves spray from the wave front as hedges go down"},
+    {"t":0.30,"dur":0.60,"track":"audio","action":"sfx hedge_rustle (sinking)","ease":"-","note":"Pitch 0.9"},
+    {"t":0.88,"dur":0.00,"track":"world","action":"Swap while hidden: ground tiles (Path vs Grass), RabbitHole to the new start, Carrot to the new tile (scale 0), decor list, theme palette colours on hedge and path instances, maze indicator pips, lighting theme starts lerping","ease":"-","note":"All hedges are at -0.95 here, nothing visible changes. One frame."},
+    {"t":0.85,"dur":0.75,"track":"lighting","action":"Lerp directional rotation, colour, intensity, ambient colour, background and vignette to the new theme","ease":"easeInOut","note":"See lighting.json themes. 0.75 s"},
+    {"t":0.90,"dur":0.68,"track":"HedgeBlock+BorderHedge","action":"New hedges rise with the wave (formulas.rise)","ease":"back","note":"Same wave centre and jitter hash, new tile set"},
+    {"t":0.92,"dur":0.60,"track":"vfx","action":"leaf_burst second pass, radius = 14 * clamp01((t - 0.90) / 0.68)","ease":"linear","note":"Smaller: 60 percent of the particle count"},
+    {"t":0.92,"dur":0.60,"track":"audio","action":"sfx hedge_rustle (rising)","ease":"-","note":"Pitch 1.1"},
+    {"t":1.00,"dur":1.40,"track":"ui","action":"Banner HEDGES SHIFTED! in 0.35 s, hold 0.7 s, out 0.35 s","ease":"back in, easeIn out","note":"See ui_styles bannerShift. Overlaps the end of the transition, never blocks input"},
+    {"t":1.14,"dur":0.46,"track":"Mochi","action":"respawn_pop clip segment B (clip time 0.34 to 0.80): spin out of the new rabbit hole","ease":"per clip","note":"game:teleport_to_start placed Mochi at the new start tile at 1.14"},
+    {"t":1.14,"dur":0.60,"track":"RabbitHole","action":"Play spawn_flash on the new start marker","ease":"easeInOut","note":"Then idle_pulse loops"},
+    {"t":1.30,"dur":0.30,"track":"Carrot","action":"Pop in: scale 0 to 1 with back ease, then idle_bob and idle_spin start","ease":"back","note":"Sparkle burst (carrot_sparkle burst preset) at 1.30"},
+    {"t":1.60,"dur":0.00,"track":"game","action":"Unlock input, reset timer to 60.00 and start, Mochi to idle","ease":"-","note":"Total transition time 1.6 s"}
+  ],
+  "mochiSegments": [
+    {"clip":"respawn_pop","startAt":0.05,"clipRange":[0.0,0.34]},
+    {"hold":"clip time 0.34 pose","from":0.39,"to":1.14},
+    {"clip":"respawn_pop","startAt":1.14,"clipRange":[0.34,0.8]}
+  ],
+  "gameplayHooks": {
+    "inputLock": "0.00 to 1.60",
+    "timerResetAt": 1.6,
+    "mazeIndexIncrementAt": 0.88,
+    "events": ["game:shift_start (0.00)","game:swap_layout (0.88)","game:teleport_to_start (1.14)","game:shift_end (1.60)"]
+  },
+  "performance": "Do the wave per hedge in a single Update loop over the 375 instances (or a vertex shader using a per-instance start time). No per-hedge Animators. Skip tiles whose type does not change (hedge to hedge) only if you want a smaller wave; the default is that every hedge sinks and rises so the player cannot read the new layout early.",
+  "fairness": "The player sees the new maze only after 0.9 s, and the new layout is fully visible at 1.58 s when input unlocks at 1.60 s."
+}

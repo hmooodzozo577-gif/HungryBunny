@@ -1,0 +1,41 @@
+{
+  "asset": "BorderHedge",
+  "version": 1,
+  "kind": "wall",
+  "units": "tiles. Pivot = ground centre of the tile.",
+  "budget": 6,
+  "footprint": [1.0, 1.0],
+  "height": 1.12,
+  "topViewNote": "Taller, deeper green, three flower blobs on top. The blobs are the only pink, lavender and yellow on the wall ring, so the maze boundary is obvious at a glance.",
+  "placement": "Use on the outer ring: column 0, column 24 and row 14. Row 0 (under the HUD) uses HedgeBlock instead so the top 2 tiles stay low. Corner (0,0) and (24,0) also HedgeBlock.",
+  "themeVariantRule": "Meadow for SunnyMeadow, Blossom for BlossomGarden, Golden for GoldenHour.",
+  "variants": {
+    "Meadow": {"parts": [
+      {"name":"border_shadow","primitive":"cube","parent":null,"pos":[0,0.004,0],"rot":[0,0,0],"scale":[1.14,0.008,1.14],"color":"#2F4A2A","material":"shadow_blob"},
+      {"name":"border_body","primitive":"cube","parent":null,"pos":[0,0.45,0],"rot":[0,0,0],"scale":[0.98,0.9,0.98],"color":"#25773B","material":"matte"},
+      {"name":"border_top","primitive":"icosphere","detail":1,"parent":null,"pos":[0,0.92,0],"rot":[0,15,0],"scale":[1.0,0.4,1.0],"color":"#3FA655","material":"matte_flat"},
+      {"name":"flower_a","primitive":"sphere","parent":null,"pos":[-0.25,1.06,0.2],"rot":[0,0,0],"scale":[0.14,0.1,0.14],"color":"#FF8FB8","material":"soft"},
+      {"name":"flower_b","primitive":"sphere","parent":null,"pos":[0.2,1.08,-0.18],"rot":[0,0,0],"scale":[0.12,0.09,0.12],"color":"#FFD84D","material":"soft"},
+      {"name":"flower_c","primitive":"sphere","parent":null,"pos":[0.3,1.04,0.3],"rot":[0,0,0],"scale":[0.1,0.08,0.1],"color":"#B79BFF","material":"soft"}
+    ]},
+    "Blossom": {"overrides": {
+      "flower_a": {"color":"#FF8FB8"},
+      "flower_b": {"color":"#B79BFF"},
+      "flower_c": {"color":"#FF8FB8"},
+      "border_top": {"color":"#40A56C"},
+      "border_body": {"color":"#2C8553"}
+    }},
+    "Golden": {"overrides": {
+      "flower_a": {"color":"#FFD84D"},
+      "flower_b": {"color":"#FF8FB8"},
+      "flower_c": {"color":"#FFD84D"},
+      "border_top": {"color":"#5EA04A"},
+      "border_body": {"color":"#2A7A3C"}
+    }}
+  },
+  "jitter": {
+    "instance": {"positionXZ":[-0.01,0.01],"scaleY":[0.96,1.06],"rotationY":{"choices":[0,90,180,270]},"colorShiftHSV":{"h":[-0.01,0.01],"s":[-0.03,0.03],"v":[-0.05,0.05]}},
+    "perPart": {"flower_*": {"positionXZ":[-0.06,0.06],"scale":[0.85,1.2]}},
+    "resultHeightRange": [1.06, 1.18]
+  }
+}

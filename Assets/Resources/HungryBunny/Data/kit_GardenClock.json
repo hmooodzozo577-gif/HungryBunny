@@ -1,0 +1,49 @@
+{
+  "asset": "GardenClock",
+  "version": 1,
+  "kind": "landmark",
+  "units": "tiles. Pivot = ground centre. Faces +Z.",
+  "budget": 15,
+  "footprint": [0.5, 0.4],
+  "height": 1.72,
+  "placement": "The only tall prop. Place outside the maze walls, left or bottom margin, never in the top 2 rows or the margin above them. Rotate Y so the face looks toward the camera side (-Z for tilt view). It chimes at every hedge shift.",
+  "topViewNote": "From above it is a brown rectangle with a red-brown cone roof. The roof cone is the landmark. In the tilt view the cream face and brass pendulum read clearly.",
+  "parts": [
+    {"name":"clock_root","primitive":"pivot","parent":null,"pos":[0,0,0],"rot":[0,0,0],"scale":[1,1,1],"color":"#FFFFFF","material":"matte"},
+    {"name":"clock_base","primitive":"cube","parent":"clock_root","pos":[0,0.06,0],"rot":[0,0,0],"scale":[0.5,0.12,0.4],"color":"#7B4626","material":"soft"},
+    {"name":"clock_body","primitive":"cube","parent":"clock_root","pos":[0,0.57,0],"rot":[0,0,0],"scale":[0.4,0.9,0.3],"color":"#A8683A","material":"soft"},
+    {"name":"clock_hood","primitive":"cube","parent":"clock_root","pos":[0,1.22,0],"rot":[0,0,0],"scale":[0.46,0.4,0.34],"color":"#A8683A","material":"soft"},
+    {"name":"clock_roof","primitive":"cone","parent":"clock_root","pos":[0,1.57,0],"rot":[0,0,0],"scale":[0.34,0.15,0.34],"color":"#7B4626","material":"soft"},
+    {"name":"clock_face","primitive":"cylinder","parent":"clock_root","pos":[0,1.22,0.175],"rot":[90,0,0],"scale":[0.3,0.01,0.3],"color":"#FFF3D6","material":"soft"},
+    {"name":"hand_hour_pivot","primitive":"pivot","parent":"clock_root","pos":[0,1.22,0.19],"rot":[0,0,55],"scale":[1,1,1],"color":"#FFFFFF","material":"matte"},
+    {"name":"hand_hour","primitive":"cube","parent":"hand_hour_pivot","pos":[0,0.04,0],"rot":[0,0,0],"scale":[0.03,0.09,0.01],"color":"#4B2E2A","material":"matte"},
+    {"name":"hand_min_pivot","primitive":"pivot","parent":"clock_root","pos":[0,1.22,0.196],"rot":[0,0,-60],"scale":[1,1,1],"color":"#FFFFFF","material":"matte"},
+    {"name":"hand_min","primitive":"cube","parent":"hand_min_pivot","pos":[0,0.06,0],"rot":[0,0,0],"scale":[0.022,0.13,0.01],"color":"#4B2E2A","material":"matte"},
+    {"name":"clock_window","primitive":"cube","parent":"clock_root","pos":[0,0.6,0.156],"rot":[0,0,0],"scale":[0.28,0.56,0.012],"color":"#4A2E22","material":"matte"},
+    {"name":"clock_glass","primitive":"cube","parent":"clock_root","pos":[0,0.6,0.19],"rot":[0,0,0],"scale":[0.3,0.58,0.012],"color":"#BFE9FF","material":"glass"},
+    {"name":"pendulum_pivot","primitive":"pivot","parent":"clock_root","pos":[0,0.88,0.172],"rot":[0,0,12],"scale":[1,1,1],"color":"#FFFFFF","material":"matte"},
+    {"name":"pendulum_rod","primitive":"cylinder","parent":"pendulum_pivot","pos":[0,-0.2,0],"rot":[0,0,0],"scale":[0.012,0.2,0.012],"color":"#F2B632","material":"glossy"},
+    {"name":"pendulum_bob","primitive":"cylinder","parent":"pendulum_pivot","pos":[0,-0.42,0],"rot":[90,0,0],"scale":[0.12,0.012,0.12],"color":"#F2B632","material":"glossy"}
+  ],
+  "clips": [
+    {
+      "name": "pendulum_idle", "loop": true, "duration": 2.0,
+      "note": "Pendulum swings +-12 degrees, 2 s full period (tick on each extreme, sfx timer_tick quiet).",
+      "events": [{"t":0,"name":"sfx:timer_tick"},{"t":1.0,"name":"sfx:timer_tick"}],
+      "tracks": [
+        {"part":"pendulum_pivot","property":"localEulerAngles","keys":[{"t":0,"v":[0,0,12],"ease":"easeInOut"},{"t":1.0,"v":[0,0,-12],"ease":"easeInOut"},{"t":2.0,"v":[0,0,12],"ease":"linear"}]}
+      ]
+    },
+    {
+      "name": "chime_shake", "loop": false, "duration": 1.0,
+      "note": "Plays at t = 0 of the hedge-shift transition. Cabinet shakes with decaying wobble and a tiny hop, pendulum goes wild then settles back into idle phase, minute hand winds two full turns.",
+      "events": [{"t":0,"name":"sfx:clock_chime"}],
+      "tracks": [
+        {"part":"clock_root","property":"localEulerAngles","keys":[{"t":0,"v":[0,0,0],"ease":"linear"},{"t":0.05,"v":[0,0,2.5],"ease":"linear"},{"t":0.11,"v":[0,0,-2.5],"ease":"linear"},{"t":0.17,"v":[0,0,2.2],"ease":"linear"},{"t":0.23,"v":[0,0,-2.2],"ease":"linear"},{"t":0.29,"v":[0,0,1.8],"ease":"linear"},{"t":0.35,"v":[0,0,-1.8],"ease":"linear"},{"t":0.41,"v":[0,0,1.4],"ease":"linear"},{"t":0.47,"v":[0,0,-1.4],"ease":"linear"},{"t":0.53,"v":[0,0,1.0],"ease":"linear"},{"t":0.59,"v":[0,0,-1.0],"ease":"linear"},{"t":0.65,"v":[0,0,0.6],"ease":"linear"},{"t":0.71,"v":[0,0,-0.6],"ease":"linear"},{"t":0.8,"v":[0,0,0],"ease":"linear"},{"t":1.0,"v":[0,0,0],"ease":"linear"}]},
+        {"part":"clock_root","property":"localPosition","keys":[{"t":0,"v":[0,0,0],"ease":"easeOut"},{"t":0.08,"v":[0,0.025,0],"ease":"easeIn"},{"t":0.2,"v":[0,0,0],"ease":"easeOut"},{"t":0.3,"v":[0,0.015,0],"ease":"easeIn"},{"t":0.4,"v":[0,0,0],"ease":"linear"},{"t":1.0,"v":[0,0,0],"ease":"linear"}]},
+        {"part":"pendulum_pivot","property":"localEulerAngles","keys":[{"t":0,"v":[0,0,12],"ease":"easeInOut"},{"t":0.12,"v":[0,0,-34],"ease":"easeInOut"},{"t":0.26,"v":[0,0,34],"ease":"easeInOut"},{"t":0.40,"v":[0,0,-28],"ease":"easeInOut"},{"t":0.54,"v":[0,0,24],"ease":"easeInOut"},{"t":0.68,"v":[0,0,-16],"ease":"easeInOut"},{"t":0.82,"v":[0,0,10],"ease":"easeInOut"},{"t":1.0,"v":[0,0,12],"ease":"linear"}]},
+        {"part":"hand_min_pivot","property":"localEulerAngles","keys":[{"t":0,"v":[0,0,-60],"ease":"easeInOut"},{"t":1.0,"v":[0,0,-780],"ease":"linear"}]}
+      ]
+    }
+  ]
+}

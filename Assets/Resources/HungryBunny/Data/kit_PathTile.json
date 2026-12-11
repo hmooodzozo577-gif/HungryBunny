@@ -1,0 +1,39 @@
+{
+  "asset": "PathTile",
+  "version": 1,
+  "kind": "floor",
+  "units": "tiles. Pivot = ground centre. Top surface at y = 0.",
+  "budget": 6,
+  "footprint": [1.0, 1.0],
+  "height": 0.0,
+  "topViewNote": "Warm tan with a rounded worn patch and two pebbles. A and B differ in base and patch colour, so a checkerboard of A and B gives a subtle tile rhythm without textures.",
+  "variantRule": "A where (col + row) is even, B where odd. Pebble parts jittered per instance.",
+  "variants": {
+    "A": {"parts": [
+      {"name":"path_base","primitive":"cube","parent":null,"pos":[0,-0.025,0],"rot":[0,0,0],"scale":[1.0,0.05,1.0],"color":"#DEBC82","material":"matte"},
+      {"name":"path_patch","primitive":"cylinder","parent":null,"pos":[0,-0.024,0],"rot":[0,0,0],"scale":[0.72,0.026,0.72],"color":"#D7B378","material":"matte"},
+      {"name":"pebble_a","primitive":"icosphere","detail":0,"parent":null,"pos":[-0.28,0.008,0.22],"rot":[0,30,0],"scale":[0.07,0.03,0.055],"color":"#C29B62","material":"matte_flat"},
+      {"name":"pebble_b","primitive":"icosphere","detail":0,"parent":null,"pos":[0.3,0.007,-0.3],"rot":[0,80,0],"scale":[0.055,0.025,0.05],"color":"#C29B62","material":"matte_flat"}
+    ]},
+    "B": {"parts": [
+      {"name":"path_base","primitive":"cube","parent":null,"pos":[0,-0.025,0],"rot":[0,0,0],"scale":[1.0,0.05,1.0],"color":"#D7B378","material":"matte"},
+      {"name":"path_patch","primitive":"cylinder","parent":null,"pos":[0.04,-0.024,-0.03],"rot":[0,0,0],"scale":[0.66,0.026,0.62],"color":"#DEBC82","material":"matte"},
+      {"name":"pebble_a","primitive":"icosphere","detail":0,"parent":null,"pos":[0.27,0.008,0.28],"rot":[0,50,0],"scale":[0.065,0.03,0.05],"color":"#C29B62","material":"matte_flat"},
+      {"name":"pebble_b","primitive":"icosphere","detail":0,"parent":null,"pos":[-0.3,0.007,-0.2],"rot":[0,10,0],"scale":[0.05,0.025,0.06],"color":"#C29B62","material":"matte_flat"}
+    ]}
+  },
+  "decals": {
+    "note": "Flat decals allowed on path tiles in decor lists. Max height 0.02. Decor type names: PathTile.Pebbles, PathTile.Petals.",
+    "Pebbles": {"parts": [
+      {"name":"decal_pebble_a","primitive":"icosphere","detail":0,"parent":null,"pos":[-0.12,0.008,0.1],"rot":[0,20,0],"scale":[0.08,0.03,0.06],"color":"#C29B62","material":"matte_flat"},
+      {"name":"decal_pebble_b","primitive":"icosphere","detail":0,"parent":null,"pos":[0.1,0.007,-0.05],"rot":[0,70,0],"scale":[0.06,0.025,0.05],"color":"#B88F58","material":"matte_flat"},
+      {"name":"decal_pebble_c","primitive":"icosphere","detail":0,"parent":null,"pos":[0.0,0.006,0.2],"rot":[0,110,0],"scale":[0.045,0.02,0.04],"color":"#C29B62","material":"matte_flat"}
+    ]},
+    "Petals": {"parts": [
+      {"name":"decal_petal_a","primitive":"sphere","parent":null,"pos":[-0.15,0.008,0.08],"rot":[0,30,0],"scale":[0.07,0.012,0.04],"color":"#FFC6DA","material":"soft"},
+      {"name":"decal_petal_b","primitive":"sphere","parent":null,"pos":[0.1,0.008,-0.1],"rot":[0,100,0],"scale":[0.06,0.012,0.035],"color":"#FF8FB8","material":"soft"},
+      {"name":"decal_petal_c","primitive":"sphere","parent":null,"pos":[0.05,0.008,0.18],"rot":[0,160,0],"scale":[0.06,0.012,0.035],"color":"#FFC6DA","material":"soft"}
+    ]}
+  },
+  "jitter": {"instance":{"colorShiftHSV":{"h":[-0.005,0.005],"s":[-0.02,0.02],"v":[-0.03,0.03]}},"perPart":{"pebble_*":{"positionXZ":[-0.08,0.08],"rotationY":[0,360]}}}
+}

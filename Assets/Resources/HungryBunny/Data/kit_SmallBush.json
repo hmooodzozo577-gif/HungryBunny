@@ -1,0 +1,20 @@
+{
+  "asset": "SmallBush",
+  "version": 1,
+  "kind": "decor",
+  "units": "tiles. Pivot = ground centre.",
+  "budget": 15,
+  "footprint": [0.58, 0.46],
+  "height": 0.28,
+  "topViewNote": "Four faceted green blobs with three berry dots. Lighter and rounder than hedges so it never reads as a wall.",
+  "parts": [
+    {"name":"bush_a","primitive":"icosphere","detail":1,"parent":null,"pos":[0,0.13,0],"rot":[0,10,0],"scale":[0.34,0.26,0.32],"color":"#3A9A4B","material":"matte_flat"},
+    {"name":"bush_b","primitive":"icosphere","detail":1,"parent":null,"pos":[0.18,0.1,0.06],"rot":[0,50,0],"scale":[0.24,0.2,0.24],"color":"#5BB75D","material":"matte_flat"},
+    {"name":"bush_c","primitive":"icosphere","detail":1,"parent":null,"pos":[-0.17,0.09,0.08],"rot":[0,90,0],"scale":[0.22,0.18,0.22],"color":"#3A9A4B","material":"matte_flat"},
+    {"name":"bush_d","primitive":"icosphere","detail":1,"parent":null,"pos":[0,0.07,-0.17],"rot":[0,130,0],"scale":[0.18,0.14,0.18],"color":"#5BB75D","material":"matte_flat"},
+    {"name":"berry_a","primitive":"sphere","parent":null,"pos":[0.08,0.265,0.1],"rot":[0,0,0],"scale":[0.05,0.05,0.05],"color":"#E8456B","material":"glossy"},
+    {"name":"berry_b","primitive":"sphere","parent":null,"pos":[-0.1,0.21,0.16],"rot":[0,0,0],"scale":[0.045,0.045,0.045],"color":"#E8456B","material":"glossy"},
+    {"name":"berry_c","primitive":"sphere","parent":null,"pos":[0.2,0.19,-0.02],"rot":[0,0,0],"scale":[0.04,0.04,0.04],"color":"#E8456B","material":"glossy"}
+  ],
+  "jitter": {"instance":{"rotationY":[0,360],"scale":[0.8,1.25]},"perPart":{"bush_*":{"scale":[0.9,1.15]},"berry_*":{"active":{"probability":0.7}}}}
+}

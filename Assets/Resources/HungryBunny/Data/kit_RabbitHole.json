@@ -1,0 +1,46 @@
+{
+  "asset": "RabbitHole",
+  "version": 1,
+  "kind": "marker",
+  "units": "tiles. Pivot = ground centre of the start tile (top surface of the path tile is y = 0).",
+  "budget": 15,
+  "footprint": [1.0, 1.0],
+  "height": 0.07,
+  "purpose": "Start marker. Mochi spawns and respawns here. Flat, so it is never a tall prop. A pale pulsing ring tells the player where they restart.",
+  "topViewNote": "Brown dirt disc with a dark centre and a pale ring. Readable in pure top-down, no height needed.",
+  "parts": [
+    {"name":"rabbit_hole_root","primitive":"pivot","parent":null,"pos":[0,0,0],"rot":[0,0,0],"scale":[1,1,1],"color":"#FFFFFF","material":"matte"},
+    {"name":"hole_mound","primitive":"cylinder","parent":"rabbit_hole_root","pos":[0,0.02,0],"rot":[0,0,0],"scale":[0.8,0.02,0.8],"color":"#B08350","material":"matte"},
+    {"name":"hole_inner","primitive":"cylinder","parent":"rabbit_hole_root","pos":[0,0.042,0],"rot":[0,0,0],"scale":[0.5,0.005,0.5],"color":"#4A2E22","material":"matte"},
+    {"name":"dirt_lump_a","primitive":"icosphere","detail":1,"parent":"rabbit_hole_root","pos":[0.3,0.03,0.25],"rot":[0,20,0],"scale":[0.12,0.08,0.1],"color":"#B08350","material":"matte_flat"},
+    {"name":"dirt_lump_b","primitive":"icosphere","detail":1,"parent":"rabbit_hole_root","pos":[-0.33,0.03,0.12],"rot":[0,70,0],"scale":[0.1,0.07,0.12],"color":"#A07445","material":"matte_flat"},
+    {"name":"dirt_lump_c","primitive":"icosphere","detail":1,"parent":"rabbit_hole_root","pos":[0.06,0.03,-0.35],"rot":[0,110,0],"scale":[0.13,0.07,0.1],"color":"#A07445","material":"matte_flat"},
+    {"name":"marker_ring","primitive":"torus","parent":"rabbit_hole_root","pos":[0,0.012,0],"rot":[0,0,0],"scale":[1.0,0.3,1.0],"color":"#FFF1B0","material":"marker"}
+  ],
+  "clips": [
+    {
+      "name": "idle_pulse", "loop": true, "duration": 1.6,
+      "note": "Subtle: ring breathes from 1.0 to 1.1 diameter and the dark centre swells 4 percent.",
+      "events": [],
+      "tracks": [
+        {"part":"marker_ring","property":"localScale","keys":[{"t":0,"v":[1.0,0.3,1.0],"ease":"easeInOut"},{"t":0.8,"v":[1.1,0.3,1.1],"ease":"easeInOut"},{"t":1.6,"v":[1.0,0.3,1.0],"ease":"linear"}]},
+        {"part":"hole_inner","property":"localScale","keys":[{"t":0,"v":[0.5,0.005,0.5],"ease":"easeInOut"},{"t":0.8,"v":[0.52,0.005,0.52],"ease":"easeInOut"},{"t":1.6,"v":[0.5,0.005,0.5],"ease":"linear"}]}
+      ]
+    },
+    {
+      "name": "spawn_flash", "loop": false, "duration": 0.6,
+      "note": "Plays with Mochi spawn and respawn_pop (pop out). Ring flares outward and settles; dirt lumps hop.",
+      "events": [],
+      "tracks": [
+        {"part":"marker_ring","property":"localScale","keys":[{"t":0,"v":[1.0,0.3,1.0],"ease":"easeOut"},{"t":0.25,"v":[1.5,0.3,1.5],"ease":"easeInOut"},{"t":0.6,"v":[1.0,0.3,1.0],"ease":"linear"}]},
+        {"part":"dirt_lump_a","property":"localPosition","keys":[{"t":0,"v":[0.3,0.03,0.25],"ease":"easeOut"},{"t":0.2,"v":[0.36,0.1,0.3],"ease":"easeIn"},{"t":0.4,"v":[0.3,0.03,0.25],"ease":"linear"}]},
+        {"part":"dirt_lump_b","property":"localPosition","keys":[{"t":0,"v":[-0.33,0.03,0.12],"ease":"easeOut"},{"t":0.2,"v":[-0.4,0.1,0.14],"ease":"easeIn"},{"t":0.4,"v":[-0.33,0.03,0.12],"ease":"linear"}]},
+        {"part":"dirt_lump_c","property":"localPosition","keys":[{"t":0,"v":[0.06,0.03,-0.35],"ease":"easeOut"},{"t":0.2,"v":[0.08,0.1,-0.42],"ease":"easeIn"},{"t":0.4,"v":[0.06,0.03,-0.35],"ease":"linear"}]}
+      ]
+    }
+  ],
+  "unityNotes": [
+    "Material marker is Transparent unlit, colour #FFF1B0, alpha 0.5. No emission.",
+    "Spawn offset: Mochi body_pivot starts at y = -0.15 under the path tile top, so the opaque path tile hides the underground part. Draw the hole above the path tile."
+  ]
+}

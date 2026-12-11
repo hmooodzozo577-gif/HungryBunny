@@ -1,0 +1,53 @@
+{
+  "asset": "HedgeBlock",
+  "version": 1,
+  "kind": "wall",
+  "units": "tiles. Pivot = ground centre of the tile. Parts with parent null hang directly under the asset root.",
+  "budget": 6,
+  "footprint": [1.0, 1.0],
+  "height": 0.8,
+  "topViewNote": "Lighter bumpy top (hedge_top) over a darker body, plus 3 pale leaf clumps whose layout differs per variant. In pure top-down only the top is visible, so the clump pattern is what keeps long walls from looking like flat green slabs. hedge_shadow adds a soft dark rim on the neighbouring path.",
+  "variantRule": "Pick variant by hash(col, row) with weights A 0.40, B 0.35, C 0.25. Never place the same variant with the same rotation next to itself horizontally or vertically (re-roll rotation).",
+  "variants": {
+    "A": {"parts": [
+      {"name":"hedge_shadow","primitive":"cube","parent":null,"pos":[0,0.004,0],"rot":[0,0,0],"scale":[1.14,0.008,1.14],"color":"#2F4A2A","material":"shadow_blob"},
+      {"name":"hedge_body","primitive":"cube","parent":null,"pos":[0,0.3,0],"rot":[0,0,0],"scale":[0.98,0.6,0.98],"color":"#2E8A45","material":"matte"},
+      {"name":"hedge_top","primitive":"icosphere","detail":1,"parent":null,"pos":[0,0.62,0],"rot":[0,0,0],"scale":[1.0,0.34,1.0],"color":"#3FA655","material":"matte_flat"},
+      {"name":"leaf_clump_a","primitive":"icosphere","detail":0,"parent":null,"pos":[-0.22,0.72,0.18],"rot":[0,25,0],"scale":[0.3,0.16,0.3],"color":"#62C265","material":"matte_flat"},
+      {"name":"leaf_clump_b","primitive":"icosphere","detail":0,"parent":null,"pos":[0.2,0.73,-0.2],"rot":[0,70,0],"scale":[0.26,0.14,0.26],"color":"#62C265","material":"matte_flat"},
+      {"name":"leaf_clump_c","primitive":"icosphere","detail":0,"parent":null,"pos":[0.3,0.7,0.26],"rot":[0,110,0],"scale":[0.2,0.12,0.2],"color":"#62C265","material":"matte_flat"}
+    ]},
+    "B": {"parts": [
+      {"name":"hedge_shadow","primitive":"cube","parent":null,"pos":[0,0.004,0],"rot":[0,0,0],"scale":[1.14,0.008,1.14],"color":"#2F4A2A","material":"shadow_blob"},
+      {"name":"hedge_body","primitive":"cube","parent":null,"pos":[0,0.3,0],"rot":[0,0,0],"scale":[0.98,0.6,0.98],"color":"#25773B","material":"matte"},
+      {"name":"hedge_top","primitive":"icosphere","detail":1,"parent":null,"pos":[0,0.62,0],"rot":[0,30,0],"scale":[1.0,0.34,1.0],"color":"#3FA655","material":"matte_flat"},
+      {"name":"leaf_clump_a","primitive":"icosphere","detail":0,"parent":null,"pos":[0,0.72,0.02],"rot":[0,15,0],"scale":[0.42,0.18,0.38],"color":"#62C265","material":"matte_flat"},
+      {"name":"leaf_clump_b","primitive":"icosphere","detail":0,"parent":null,"pos":[-0.3,0.7,-0.26],"rot":[0,60,0],"scale":[0.24,0.13,0.24],"color":"#62C265","material":"matte_flat"},
+      {"name":"leaf_clump_c","primitive":"icosphere","detail":0,"parent":null,"pos":[0.3,0.69,0.28],"rot":[0,100,0],"scale":[0.2,0.11,0.2],"color":"#62C265","material":"matte_flat"}
+    ]},
+    "C": {"parts": [
+      {"name":"hedge_shadow","primitive":"cube","parent":null,"pos":[0,0.004,0],"rot":[0,0,0],"scale":[1.14,0.008,1.14],"color":"#2F4A2A","material":"shadow_blob"},
+      {"name":"hedge_body","primitive":"cube","parent":null,"pos":[0,0.3,0],"rot":[0,0,0],"scale":[0.98,0.6,0.98],"color":"#2E8A45","material":"matte"},
+      {"name":"hedge_top","primitive":"icosphere","detail":1,"parent":null,"pos":[0,0.62,0],"rot":[0,45,0],"scale":[1.0,0.34,1.0],"color":"#3FA655","material":"matte_flat"},
+      {"name":"leaf_clump_a","primitive":"icosphere","detail":0,"parent":null,"pos":[-0.28,0.72,-0.28],"rot":[0,40,0],"scale":[0.28,0.15,0.28],"color":"#62C265","material":"matte_flat"},
+      {"name":"leaf_clump_b","primitive":"icosphere","detail":0,"parent":null,"pos":[0,0.74,0],"rot":[0,80,0],"scale":[0.3,0.16,0.3],"color":"#62C265","material":"matte_flat"},
+      {"name":"leaf_clump_c","primitive":"icosphere","detail":0,"parent":null,"pos":[0.28,0.72,0.28],"rot":[0,120,0],"scale":[0.26,0.14,0.26],"color":"#62C265","material":"matte_flat"}
+    ]}
+  },
+  "jitter": {
+    "note": "Per-instance, seeded by hash(col,row) so a maze always looks the same. Apply at build time, never at runtime. Neighbouring hedges must still touch: the body is 0.98 wide and the top 1.0, so xz jitter stays inside +-0.01.",
+    "instance": {
+      "rotationY": {"choices": [0, 90, 180, 270]},
+      "positionXZ": [-0.01, 0.01],
+      "scaleY": [0.95, 1.05],
+      "scaleXZ": [0.99, 1.01],
+      "colorShiftHSV": {"h": [-0.01, 0.01], "s": [-0.03, 0.03], "v": [-0.05, 0.05]}
+    },
+    "perPart": {
+      "leaf_clump_*": {"positionXZ": [-0.05, 0.05], "scale": [0.85, 1.2], "rotationY": [0, 360]},
+      "hedge_top": {"rotationY": [-20, 20]}
+    },
+    "resultHeightRange": [0.76, 0.84]
+  },
+  "shiftAnimation": "Handled by the transition (transition.json): the whole instance root moves in Y from 0 to -0.9 and back. The shadow part is faded with it."
+}

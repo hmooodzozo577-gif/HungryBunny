@@ -1,0 +1,172 @@
+{
+  "asset": "HungryBunnyAudio",
+  "version": 1,
+  "notes": "Direction sheet only. You will source or synthesise the audio. SFX carry WebAudio-style synthesis parameters that the design board can play. Music is described as a chord chart plus a motif so any tool can render it.",
+  "synthSchema": {
+    "layer.osc": "{type:'osc', wave:'sine|triangle|square|sawtooth', freq:[from,to] Hz, freqCurve:'exp|linear', t0:seconds offset, dur:seconds, gain:{a:attack s, peak:0..1, d:decay s, s:sustain fraction of peak, r:release s}, filter:{type:'lowpass|bandpass|highpass', freq:[from,to], q}, lfo:{target:'freq|gain', rate:Hz, depth: Hz for freq or 0..1 for gain}}",
+    "layer.notes": "Same as osc but with notes:[{t, freq, dur}] and optional partials:[{ratio, gain, decay}] (bell or glock tone). Each note creates its own oscillators.",
+    "layer.noise": "{type:'noise', color:'white|pink|brown', t0, dur, gain:{...}, filter:{...}, lfo:{target:'gain', rate, depth}}",
+    "master": "{gain:0..1, pan:-1..1, reverb:0..1 send}"
+  },
+  "music": {
+    "title": "Garden Hop",
+    "mood": "Sunny, cozy, bouncy and a little cheeky, like a toy-box waltz for a hungry bunny. Never frantic until the last 10 seconds. No vocals.",
+    "references": "Wooden toy instruments, pizzicato, marimba, ukulele, glockenspiel. Think picnic on a good day, not a battle.",
+    "normal": {
+      "bpm": 112,
+      "key": "C major",
+      "timeSignature": "4/4",
+      "swing": "none for Maze 1, 8 percent for Maze 3",
+      "bars": 16,
+      "loopLengthSeconds": 34.29,
+      "loopNote": "16 bars x 4 beats x 60 / 112. Must loop seamlessly with the reverb tail wrapped.",
+      "form": "A (bars 1-8) bouncy melody, B (bars 9-16) lifts with a countermelody, then turnaround G to C.",
+      "chords": ["C","Am","F","G","C","Am","F","G","F","G","Em","Am","F","G","C","G"],
+      "instruments": [
+        {"role":"lead","sound":"Marimba, soft mallets","octave":"C5-A5","level":"-14 dB"},
+        {"role":"bass","sound":"Pizzicato double bass, root and fifth on beats 1 and 3","octave":"C2-G2","level":"-16 dB"},
+        {"role":"rhythm","sound":"Nylon ukulele strums on the off-beats (beat 1.5 and 3.5)","level":"-20 dB"},
+        {"role":"percussion","sound":"Shaker on 8th notes with accent on the off-beat, soft woodblock on beats 2 and 4","level":"-24 dB"},
+        {"role":"sparkle","sound":"Glockenspiel, single notes at the end of each 4-bar phrase","level":"-22 dB"}
+      ],
+      "motifPhraseA": {
+        "note": "MIDI notes: [startBeat, midi, durationBeats]. Bars 1-4 over C, Am, F, G. Repeat for bars 5-8 with the last note of bar 8 on C5 held 3 beats.",
+        "notes": [
+          [0,76,0.5],[0.5,79,0.5],[1,76,0.5],[1.5,72,0.5],[2,74,1],[3,76,1],
+          [4,81,0.5],[4.5,76,0.5],[5,72,0.5],[5.5,76,0.5],[6,81,1],[7,79,1],
+          [8,77,0.5],[8.5,81,0.5],[9,77,0.5],[9.5,72,0.5],[10,74,1],[11,77,1],
+          [12,79,0.5],[12.5,74,0.5],[13,71,0.5],[13.5,74,0.5],[14,79,1.5]
+        ]
+      },
+      "variants": {
+        "Maze1_SunnyMeadow": "Base mix as above.",
+        "Maze2_BlossomGarden": "Add celesta doubling the lead an octave up, harp glissando at the end of every 4 bars, bigger reverb (send 0.3). Everything else identical so the loop point can be shared.",
+        "Maze3_GoldenHour": "Swing 8 percent, lead becomes vibraphone, add a low cello drone on G2 that swells in bars 9-16, filter the ukulele darker. Same tempo so the hedge-shift crossfade stays seamless. Slightly more tension, never dark."
+      }
+    },
+    "final10": {
+      "bpm": 140,
+      "tempoRatio": 1.25,
+      "key": "D major (+2 semitones)",
+      "bars": 4,
+      "loopLengthSeconds": 6.86,
+      "chords": ["D","A","Bm","G"],
+      "arrangement": "Same motif, 8th-note woodblock ticking added on every beat, strings tremolo staccato, marimba doubled with a bright pluck, shaker 16ths. No bass drop, so the player never feels the music is attacking.",
+      "riser": "From 3 s remaining: white noise through a bandpass sweep 800 to 6000 Hz over 3 s, gain 0 to 0.25, cut at 0.",
+      "switch": {
+        "when": "Timer crosses 10.00 s",
+        "how": "On the next beat, 0.25 s equal-power crossfade into the final10 loop at bar 1. Do not restart the normal loop position; final10 always starts at bar 1.",
+        "ifTimerReaches0": "Hard stop of music at 0.00 with a half-second tail, then the clock chime sfx plays over it.",
+        "afterShift": "Hedge shift crossfades back to the normal loop (next maze variant) from 1.0 to 1.6 s of the transition."
+      }
+    },
+    "stingers": {
+      "win": "win_fanfare sfx, music stops at win clip 0.45 and returns as a soft 8-bar victory loop: normal motif in C, tempo 100, no bass drums, ukulele and glockenspiel only.",
+      "lose": "lose_sting sfx, music stops. Title screen theme is the normal loop at 90 BPM, marimba only, filtered lowpass 2.5 kHz."
+    },
+    "titleScreen": "Normal loop at 96 BPM, marimba lead with ukulele, plus a 2-bar intro with a single hop sound. Loops while the menu is open."
+  },
+  "mix": {
+    "buses": {"music": -12, "sfx": -6, "ui": -8},
+    "loudnessTarget": "-16 LUFS integrated for the music loop, true peak below -1 dB",
+    "ducking": "Music ducks 60 percent for 0.2 s on clock_chime, win_fanfare and lose_sting, restore over 0.6 s.",
+    "pitchVariation": "hop, carrot_crunch and button_click vary pitch +-8 percent per play so repeats never sound identical.",
+    "concurrency": {"hop":1,"carrot_crunch":3,"hedge_rustle":2,"timer_tick":1,"button_click":2}
+  },
+  "sfx": [
+    {
+      "id": "hop", "name": "Hop", "when": "hop_run clip at 0.05 s, every hop (about 2.9 per second)", "duration": 0.14,
+      "description": "Soft rubbery boing with a tiny puff of air. Pitch rises. Quiet so it never becomes annoying.",
+      "volume": 0.5,
+      "synth": {"layers": [
+        {"type":"osc","wave":"sine","freq":[300,620],"freqCurve":"exp","t0":0,"dur":0.1,"gain":{"a":0.004,"peak":0.5,"d":0.09,"s":0,"r":0.03}},
+        {"type":"osc","wave":"triangle","freq":[600,1240],"freqCurve":"exp","t0":0,"dur":0.06,"gain":{"a":0.003,"peak":0.12,"d":0.05,"s":0,"r":0.02}},
+        {"type":"noise","color":"pink","t0":0,"dur":0.04,"gain":{"a":0.002,"peak":0.08,"d":0.03,"s":0,"r":0.01},"filter":{"type":"lowpass","freq":[1400,1200],"q":0.7}}
+      ],"master":{"gain":0.8,"pan":0,"reverb":0.03}}
+    },
+    {
+      "id": "clock_chime", "name": "Garden clock chime", "when": "Hedge shift t = 0, and when the timer hits 0 in Maze 3", "duration": 1.4,
+      "description": "Three descending bell strikes (E5, C5, G4) with a warm wooden-bell tone and a long soft tail. Friendly, not scary.",
+      "volume": 0.8,
+      "synth": {"layers": [
+        {"type":"notes","wave":"sine","notes":[{"t":0,"freq":659.3,"dur":1.0},{"t":0.4,"freq":523.3,"dur":1.0},{"t":0.8,"freq":392.0,"dur":0.6}],
+         "partials":[{"ratio":1,"gain":1,"decay":0.9},{"ratio":2.0,"gain":0.45,"decay":0.6},{"ratio":2.76,"gain":0.3,"decay":0.4},{"ratio":4.07,"gain":0.18,"decay":0.25}],
+         "gain":{"a":0.004,"peak":0.4,"d":0.9,"s":0,"r":0.2}}
+      ],"master":{"gain":0.9,"pan":0,"reverb":0.25}}
+    },
+    {
+      "id": "carrot_crunch", "name": "Carrot crunch", "when": "Mochi eat clip at 0.30, 0.55, 0.80", "duration": 0.22,
+      "description": "Wet snappy crunch: a bandpassed noise snap plus a woody thump, with a second tiny crunch just behind it. Three in a row get a little higher each time.",
+      "volume": 0.7,
+      "synth": {"layers": [
+        {"type":"noise","color":"white","t0":0,"dur":0.09,"gain":{"a":0.001,"peak":0.7,"d":0.08,"s":0,"r":0.01},"filter":{"type":"bandpass","freq":[2500,900],"q":1.4}},
+        {"type":"noise","color":"white","t0":0.07,"dur":0.07,"gain":{"a":0.001,"peak":0.4,"d":0.06,"s":0,"r":0.01},"filter":{"type":"bandpass","freq":[3200,1400],"q":1.8}},
+        {"type":"osc","wave":"sine","freq":[160,90],"freqCurve":"exp","t0":0,"dur":0.06,"gain":{"a":0.001,"peak":0.5,"d":0.05,"s":0,"r":0.01}}
+      ],"master":{"gain":0.9,"pan":0,"reverb":0.02},"variation":"playbackRate 1.0, 1.06, 1.12 for the 3 bites"}
+    },
+    {
+      "id": "win_fanfare", "name": "Win fanfare", "when": "Mochi win clip at 0.45", "duration": 2.0,
+      "description": "Bright toy trumpet arpeggio C-E-G-C then a held major chord with a glockenspiel sparkle on top. Joyful, short, ends clean.",
+      "volume": 0.85,
+      "synth": {"layers": [
+        {"type":"notes","wave":"square","notes":[{"t":0,"freq":523.3,"dur":0.2},{"t":0.14,"freq":659.3,"dur":0.2},{"t":0.28,"freq":784.0,"dur":0.2},{"t":0.42,"freq":1046.5,"dur":0.2}],"gain":{"a":0.01,"peak":0.22,"d":0.12,"s":0.3,"r":0.05},"filter":{"type":"lowpass","freq":[3200,3200],"q":0.7}},
+        {"type":"notes","wave":"triangle","notes":[{"t":0.6,"freq":523.3,"dur":1.2},{"t":0.6,"freq":659.3,"dur":1.2},{"t":0.6,"freq":784.0,"dur":1.2},{"t":0.6,"freq":1046.5,"dur":1.2}],"gain":{"a":0.02,"peak":0.2,"d":0.4,"s":0.6,"r":0.5},"lfo":{"target":"freq","rate":5.5,"depth":6}},
+        {"type":"notes","wave":"sine","notes":[{"t":0.75,"freq":2093,"dur":0.4},{"t":0.95,"freq":2637,"dur":0.4},{"t":1.15,"freq":3136,"dur":0.6}],
+         "partials":[{"ratio":1,"gain":1,"decay":0.4},{"ratio":3,"gain":0.3,"decay":0.2}],"gain":{"a":0.002,"peak":0.12,"d":0.3,"s":0,"r":0.2}}
+      ],"master":{"gain":0.9,"pan":0,"reverb":0.2}}
+    },
+    {
+      "id": "lose_sting", "name": "Lose sting", "when": "Mochi lose clip at 0.0", "duration": 1.6,
+      "description": "Gentle sad-trombone slide down with a wobble, ending on a soft low bump. Funny and sympathetic, not harsh.",
+      "volume": 0.8,
+      "synth": {"layers": [
+        {"type":"osc","wave":"sawtooth","freq":[392,196],"freqCurve":"exp","t0":0,"dur":1.1,"gain":{"a":0.03,"peak":0.25,"d":0.3,"s":0.6,"r":0.3},"filter":{"type":"lowpass","freq":[1600,300],"q":2.0},"lfo":{"target":"freq","rate":6,"depth":8}},
+        {"type":"osc","wave":"sine","freq":[196,110],"freqCurve":"exp","t0":1.1,"dur":0.4,"gain":{"a":0.01,"peak":0.4,"d":0.3,"s":0,"r":0.1}}
+      ],"master":{"gain":0.9,"pan":0,"reverb":0.15}}
+    },
+    {
+      "id": "button_click", "name": "Button click", "when": "UI button press. Hover uses the same recipe at 0.5 gain and pitch x1.5", "duration": 0.08,
+      "description": "Short friendly wooden tick, like a toy block.",
+      "volume": 0.6,
+      "synth": {"layers": [
+        {"type":"osc","wave":"triangle","freq":[900,600],"freqCurve":"exp","t0":0,"dur":0.05,"gain":{"a":0.001,"peak":0.4,"d":0.04,"s":0,"r":0.01}},
+        {"type":"noise","color":"white","t0":0,"dur":0.02,"gain":{"a":0.001,"peak":0.2,"d":0.015,"s":0,"r":0.005},"filter":{"type":"bandpass","freq":[3000,3000],"q":2}}
+      ],"master":{"gain":0.8,"pan":0,"reverb":0}}
+    },
+    {
+      "id": "hedge_rustle", "name": "Hedge rustle", "when": "Hedge shift: sink at t = 0.30 (pitch x0.9), rise at t = 0.92 (pitch x1.1)", "duration": 0.7,
+      "description": "A wave of leaves: filtered noise that swells and fades with a fast leafy flutter.",
+      "volume": 0.6,
+      "synth": {"layers": [
+        {"type":"noise","color":"pink","t0":0,"dur":0.7,"gain":{"a":0.15,"peak":0.35,"d":0.4,"s":0,"r":0.15},"filter":{"type":"bandpass","freq":[3000,5000],"q":0.8},"lfo":{"target":"gain","rate":18,"depth":0.5}}
+      ],"master":{"gain":0.9,"pan":0,"reverb":0.1}}
+    },
+    {
+      "id": "timer_tick", "name": "Timer tick", "when": "Every second while the timer is under 10 s. Final 3 s: pitch x1.26 (+4 semitones), gain +3 dB.", "duration": 0.06,
+      "description": "Dry woodblock tick that feels like a nervous clock.",
+      "volume": 0.5,
+      "synth": {"layers": [
+        {"type":"osc","wave":"sine","freq":[1800,1500],"freqCurve":"exp","t0":0,"dur":0.03,"gain":{"a":0.001,"peak":0.5,"d":0.025,"s":0,"r":0.005}},
+        {"type":"osc","wave":"triangle","freq":[900,900],"freqCurve":"linear","t0":0,"dur":0.04,"gain":{"a":0.001,"peak":0.25,"d":0.03,"s":0,"r":0.005}}
+      ],"master":{"gain":0.8,"pan":0,"reverb":0}}
+    },
+    {
+      "id": "spawn_pop", "name": "Spawn pop", "when": "Mochi spawn clip 0.0, respawn_pop 0.07 and 0.42", "duration": 0.18,
+      "description": "Cork-pop with a bubble rise.",
+      "volume": 0.6,
+      "synth": {"layers": [
+        {"type":"osc","wave":"sine","freq":[200,700],"freqCurve":"exp","t0":0,"dur":0.14,"gain":{"a":0.003,"peak":0.5,"d":0.12,"s":0,"r":0.03}},
+        {"type":"noise","color":"white","t0":0,"dur":0.03,"gain":{"a":0.001,"peak":0.3,"d":0.025,"s":0,"r":0.005},"filter":{"type":"bandpass","freq":[1800,1800],"q":1}}
+      ],"master":{"gain":0.9,"pan":0,"reverb":0.05}}
+    },
+    {
+      "id": "tummy_rumble", "name": "Tummy rumble", "when": "Mochi lose clip at 0.9", "duration": 0.8,
+      "description": "Comic low growl with a wobble.",
+      "volume": 0.6,
+      "synth": {"layers": [
+        {"type":"noise","color":"brown","t0":0,"dur":0.8,"gain":{"a":0.05,"peak":0.5,"d":0.5,"s":0.3,"r":0.2},"filter":{"type":"lowpass","freq":[220,140],"q":4},"lfo":{"target":"gain","rate":7,"depth":0.6}},
+        {"type":"osc","wave":"sine","freq":[75,60],"freqCurve":"exp","t0":0,"dur":0.8,"gain":{"a":0.05,"peak":0.3,"d":0.5,"s":0.2,"r":0.2},"lfo":{"target":"freq","rate":6,"depth":6}}
+      ],"master":{"gain":0.9,"pan":0,"reverb":0.05}}
+    }
+  ]
+}

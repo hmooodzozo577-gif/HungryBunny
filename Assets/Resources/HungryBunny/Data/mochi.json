@@ -1,0 +1,124 @@
+{
+  "asset": "Mochi",
+  "version": 1,
+  "units": "tiles (1 = corridor width). Unity left-handed, +Y up, +Z forward, +X right. Rotations: Unity Euler degrees. Pivot = ground centre, facing +Z.",
+  "budget": 40,
+  "primitiveSpec": "see manifest.json primitives. pivot = empty Transform (no mesh).",
+  "bounds": {"noseToTail": 0.75, "maxWidthInclEars": 0.62, "footprintRadius": 0.38, "height": 0.69, "note": "Checked numerically by the build script; fits a 1.0 tile corridor with 0.19 clearance each side."},
+  "camera": {
+    "views": {
+      "top":   {"pos":[0,3,0],     "rot":[90,0,0],   "orthoSize":0.6, "note":"Pure top-down. Screen up = +Z."},
+      "front": {"pos":[0,0.3,3],   "rot":[0,180,0],  "orthoSize":0.6, "note":"Looking at the face from +Z."},
+      "side":  {"pos":[3,0.3,0],   "rot":[0,270,0],  "orthoSize":0.6, "note":"Looking at Mochi's right side (+X)."},
+      "threeQuarter": {"pos":[1.6,1.5,1.6], "rot":[32,225,0], "orthoSize":0.6},
+      "tilt65":{"pos":[0,2.6,-1.2],"rot":[65,0,0],   "orthoSize":0.6, "note":"Gameplay tilt camera, from behind-above."}
+    }
+  },
+  "parts": [
+    {"name":"mochi_root","primitive":"pivot","parent":null,"pos":[0,0,0],"rot":[0,0,0],"scale":[1,1,1],"color":"#FFFFFF","material":"matte"},
+    {"name":"body_pivot","primitive":"pivot","parent":"mochi_root","pos":[0,0,0],"rot":[0,0,0],"scale":[1,1,1],"color":"#FFFFFF","material":"matte"},
+    {"name":"body","primitive":"sphere","parent":"body_pivot","pos":[0,0.25,-0.02],"rot":[0,0,0],"scale":[0.54,0.48,0.52],"color":"#FFF4E2","material":"fur"},
+    {"name":"belly","primitive":"sphere","parent":"body_pivot","pos":[0,0.2,0.1],"rot":[0,0,0],"scale":[0.36,0.3,0.3],"color":"#FFFFFF","material":"fur"},
+    {"name":"tail_pivot","primitive":"pivot","parent":"body_pivot","pos":[0,0.23,-0.27],"rot":[0,0,0],"scale":[1,1,1],"color":"#FFFFFF","material":"matte"},
+    {"name":"tail_pom","primitive":"sphere","parent":"tail_pivot","pos":[0,0,-0.03],"rot":[0,0,0],"scale":[0.155,0.155,0.155],"color":"#FFFFFF","material":"fur"},
+    {"name":"leg_l_pivot","primitive":"pivot","parent":"body_pivot","pos":[-0.17,0.12,-0.08],"rot":[0,0,0],"scale":[1,1,1],"color":"#FFFFFF","material":"matte"},
+    {"name":"leg_l","primitive":"capsule","parent":"leg_l_pivot","pos":[0,-0.07,0.1],"rot":[90,0,0],"scale":[0.12,0.14,0.09],"color":"#FFF4E2","material":"fur"},
+    {"name":"leg_r_pivot","primitive":"pivot","parent":"body_pivot","pos":[0.17,0.12,-0.08],"rot":[0,0,0],"scale":[1,1,1],"color":"#FFFFFF","material":"matte"},
+    {"name":"leg_r","primitive":"capsule","parent":"leg_r_pivot","pos":[0,-0.07,0.1],"rot":[90,0,0],"scale":[0.12,0.14,0.09],"color":"#FFF4E2","material":"fur"},
+    {"name":"arm_l_pivot","primitive":"pivot","parent":"body_pivot","pos":[-0.12,0.2,0.22],"rot":[-20,0,0],"scale":[1,1,1],"color":"#FFFFFF","material":"matte"},
+    {"name":"arm_l","primitive":"capsule","parent":"arm_l_pivot","pos":[0,-0.05,0],"rot":[0,0,0],"scale":[0.07,0.07,0.07],"color":"#FFF4E2","material":"fur"},
+    {"name":"arm_r_pivot","primitive":"pivot","parent":"body_pivot","pos":[0.12,0.2,0.22],"rot":[-20,0,0],"scale":[1,1,1],"color":"#FFFFFF","material":"matte"},
+    {"name":"arm_r","primitive":"capsule","parent":"arm_r_pivot","pos":[0,-0.05,0],"rot":[0,0,0],"scale":[0.07,0.07,0.07],"color":"#FFF4E2","material":"fur"},
+    {"name":"head_pivot","primitive":"pivot","parent":"body_pivot","pos":[0,0.36,0.14],"rot":[0,0,0],"scale":[1,1,1],"color":"#FFFFFF","material":"matte"},
+    {"name":"head","primitive":"sphere","parent":"head_pivot","pos":[0,0,0],"rot":[0,0,0],"scale":[0.44,0.37,0.38],"color":"#FFF4E2","material":"fur"},
+    {"name":"cheek_l","primitive":"sphere","parent":"head_pivot","pos":[-0.155,-0.045,0.12],"rot":[0,-30,0],"scale":[0.075,0.055,0.04],"color":"#FF9DB4","material":"soft"},
+    {"name":"cheek_r","primitive":"sphere","parent":"head_pivot","pos":[0.155,-0.045,0.12],"rot":[0,30,0],"scale":[0.075,0.055,0.04],"color":"#FF9DB4","material":"soft"},
+    {"name":"nose","primitive":"sphere","parent":"head_pivot","pos":[0,-0.02,0.2],"rot":[0,0,0],"scale":[0.075,0.058,0.062],"color":"#FF7A9C","material":"glossy"},
+    {"name":"eye_l","primitive":"sphere","parent":"head_pivot","pos":[-0.115,0.02,0.152],"rot":[0,0,0],"scale":[0.07,0.09,0.04],"color":"#3A2433","material":"glossy"},
+    {"name":"eye_r","primitive":"sphere","parent":"head_pivot","pos":[0.115,0.02,0.152],"rot":[0,0,0],"scale":[0.07,0.09,0.04],"color":"#3A2433","material":"glossy"},
+    {"name":"eye_shine_l","primitive":"sphere","parent":"head_pivot","pos":[-0.104,0.038,0.168],"rot":[0,0,0],"scale":[0.026,0.026,0.015],"color":"#FFFFFF","material":"glossy"},
+    {"name":"eye_shine_r","primitive":"sphere","parent":"head_pivot","pos":[0.104,0.038,0.168],"rot":[0,0,0],"scale":[0.026,0.026,0.015],"color":"#FFFFFF","material":"glossy"},
+    {"name":"brow_l","primitive":"capsule","parent":"head_pivot","pos":[-0.115,0.1,0.128],"rot":[0,0,90],"scale":[0.022,0.035,0.02],"color":"#EBCFA8","material":"matte"},
+    {"name":"brow_r","primitive":"capsule","parent":"head_pivot","pos":[0.115,0.1,0.128],"rot":[0,0,-90],"scale":[0.022,0.035,0.02],"color":"#EBCFA8","material":"matte"},
+    {"name":"mouth_l","primitive":"capsule","parent":"head_pivot","pos":[-0.03,-0.088,0.166],"rot":[0,0,78],"scale":[0.016,0.026,0.016],"color":"#7A3B4E","material":"matte"},
+    {"name":"mouth_r","primitive":"capsule","parent":"head_pivot","pos":[0.03,-0.088,0.166],"rot":[0,0,-78],"scale":[0.016,0.026,0.016],"color":"#7A3B4E","material":"matte"},
+    {"name":"mouth_open","primitive":"sphere","parent":"head_pivot","pos":[0,-0.09,0.164],"rot":[0,0,0],"scale":[0.065,0.05,0.03],"color":"#D9465F","material":"matte","active":false},
+    {"name":"tear","primitive":"sphere","parent":"head_pivot","pos":[-0.125,-0.03,0.15],"rot":[0,0,0],"scale":[0.028,0.04,0.02],"color":"#7FD0FF","material":"glossy","active":false},
+    {"name":"ear_l_pivot","primitive":"pivot","parent":"head_pivot","pos":[-0.1,0.15,-0.02],"rot":[-30,0,34],"scale":[1,1,1],"color":"#FFFFFF","material":"matte"},
+    {"name":"ear_l_base","primitive":"capsule","parent":"ear_l_pivot","pos":[0,0.115,0],"rot":[0,0,0],"scale":[0.12,0.12,0.045],"color":"#FFF4E2","material":"fur"},
+    {"name":"ear_l_inner","primitive":"capsule","parent":"ear_l_pivot","pos":[0,0.115,0.014],"rot":[0,0,0],"scale":[0.07,0.095,0.03],"color":"#FFB1C6","material":"soft"},
+    {"name":"ear_l_tip_pivot","primitive":"pivot","parent":"ear_l_pivot","pos":[0,0.21,0],"rot":[-70,0,14],"scale":[1,1,1],"color":"#FFFFFF","material":"matte"},
+    {"name":"ear_l_tip","primitive":"capsule","parent":"ear_l_tip_pivot","pos":[0,0.07,0],"rot":[0,0,0],"scale":[0.11,0.085,0.042],"color":"#FFDCE3","material":"fur"},
+    {"name":"ear_r_pivot","primitive":"pivot","parent":"head_pivot","pos":[0.1,0.15,-0.02],"rot":[-30,0,-34],"scale":[1,1,1],"color":"#FFFFFF","material":"matte"},
+    {"name":"ear_r_base","primitive":"capsule","parent":"ear_r_pivot","pos":[0,0.115,0],"rot":[0,0,0],"scale":[0.12,0.12,0.045],"color":"#FFF4E2","material":"fur"},
+    {"name":"ear_r_inner","primitive":"capsule","parent":"ear_r_pivot","pos":[0,0.115,0.014],"rot":[0,0,0],"scale":[0.07,0.095,0.03],"color":"#FFB1C6","material":"soft"},
+    {"name":"ear_r_tip_pivot","primitive":"pivot","parent":"ear_r_pivot","pos":[0,0.21,0],"rot":[-70,0,-14],"scale":[1,1,1],"color":"#FFFFFF","material":"matte"},
+    {"name":"ear_r_tip","primitive":"capsule","parent":"ear_r_tip_pivot","pos":[0,0.07,0],"rot":[0,0,0],"scale":[0.11,0.085,0.042],"color":"#FFDCE3","material":"fur"}
+  ],
+  "expressions": {
+    "neutral": {"note":"Base pose, no overrides.","overrides":{}},
+    "happy": {
+      "note":"Squinty smile eyes, open grin, cheeks puffed, ears perked up.",
+      "overrides":{
+        "eye_l":{"scale":[0.075,0.04,0.04],"pos":[-0.115,0.015,0.152]},
+        "eye_r":{"scale":[0.075,0.04,0.04],"pos":[0.115,0.015,0.152]},
+        "eye_shine_l":{"active":false},"eye_shine_r":{"active":false},
+        "brow_l":{"rot":[0,0,95],"pos":[-0.115,0.108,0.126]},"brow_r":{"rot":[0,0,-95],"pos":[0.115,0.108,0.126]},
+        "mouth_l":{"active":false},"mouth_r":{"active":false},
+        "mouth_open":{"active":true,"scale":[0.075,0.055,0.03]},
+        "cheek_l":{"scale":[0.085,0.063,0.044]},"cheek_r":{"scale":[0.085,0.063,0.044]},
+        "ear_l_pivot":{"rot":[-18,0,30]},"ear_r_pivot":{"rot":[-18,0,-30]},
+        "ear_l_tip_pivot":{"rot":[-52,0,12]},"ear_r_tip_pivot":{"rot":[-52,0,-12]}
+      }
+    },
+    "worried": {
+      "note":"Big wide eyes, brows slanted up in the middle, small wobbly mouth, ears pinned back and low.",
+      "overrides":{
+        "eye_l":{"scale":[0.078,0.1,0.04]},"eye_r":{"scale":[0.078,0.1,0.04]},
+        "eye_shine_l":{"pos":[-0.106,0.043,0.171],"scale":[0.03,0.03,0.016]},"eye_shine_r":{"pos":[0.106,0.043,0.171],"scale":[0.03,0.03,0.016]},
+        "brow_l":{"rot":[0,0,107],"pos":[-0.115,0.112,0.124],"color":"#3A2433"},"brow_r":{"rot":[0,0,-107],"pos":[0.115,0.112,0.124],"color":"#3A2433"},
+        "mouth_l":{"rot":[0,0,100],"pos":[-0.026,-0.092,0.166],"scale":[0.016,0.02,0.016]},"mouth_r":{"rot":[0,0,-100],"pos":[0.026,-0.092,0.166],"scale":[0.016,0.02,0.016]},
+        "ear_l_pivot":{"rot":[-48,0,40]},"ear_r_pivot":{"rot":[-48,0,-40]},
+        "ear_l_tip_pivot":{"rot":[-85,0,16]},"ear_r_tip_pivot":{"rot":[-85,0,-16]}
+      }
+    },
+    "sad": {
+      "note":"Droopy half-lidded eyes, strong brow slant, frown, tear on left eye, ears flopped.",
+      "overrides":{
+        "eye_l":{"scale":[0.07,0.06,0.04],"pos":[-0.115,0.012,0.152]},"eye_r":{"scale":[0.07,0.06,0.04],"pos":[0.115,0.012,0.152]},
+        "eye_shine_l":{"pos":[-0.104,0.028,0.168],"scale":[0.03,0.03,0.016]},"eye_shine_r":{"pos":[0.104,0.028,0.168],"scale":[0.03,0.03,0.016]},
+        "brow_l":{"rot":[0,0,112],"pos":[-0.115,0.098,0.128],"color":"#3A2433"},"brow_r":{"rot":[0,0,-112],"pos":[0.115,0.098,0.128],"color":"#3A2433"},
+        "mouth_l":{"rot":[0,0,118],"pos":[-0.028,-0.09,0.166]},"mouth_r":{"rot":[0,0,-118],"pos":[0.028,-0.09,0.166]},
+        "tear":{"active":true},
+        "cheek_l":{"color":"#F4B0C0"},"cheek_r":{"color":"#F4B0C0"},
+        "ear_l_pivot":{"rot":[-52,0,26]},"ear_r_pivot":{"rot":[-52,0,-26]},
+        "ear_l_tip_pivot":{"rot":[-95,0,8]},"ear_r_tip_pivot":{"rot":[-95,0,-8]}
+      }
+    },
+    "eating": {
+      "note":"Mouth mid-chomp, cheeks packed, eyes closed in bliss, ears bouncing up.",
+      "overrides":{
+        "eye_l":{"scale":[0.075,0.035,0.04],"pos":[-0.115,0.015,0.152]},"eye_r":{"scale":[0.075,0.035,0.04],"pos":[0.115,0.015,0.152]},
+        "eye_shine_l":{"active":false},"eye_shine_r":{"active":false},
+        "brow_l":{"rot":[0,0,96]},"brow_r":{"rot":[0,0,-96]},
+        "mouth_l":{"active":false},"mouth_r":{"active":false},
+        "mouth_open":{"active":true,"scale":[0.055,0.04,0.03]},
+        "cheek_l":{"scale":[0.095,0.07,0.05]},"cheek_r":{"scale":[0.095,0.07,0.05]},
+        "ear_l_pivot":{"rot":[-22,0,32]},"ear_r_pivot":{"rot":[-22,0,-32]}
+      }
+    }
+  },
+  "rig": {
+    "hierarchy": "mochi_root > body_pivot > { body, belly, tail_pivot > tail_pom, leg_*_pivot > leg_*, arm_*_pivot > arm_*, head_pivot > { head, cheek_*, nose, eye_*, eye_shine_*, brow_*, mouth_*, mouth_open, tear, ear_*_pivot > { ear_*_base, ear_*_inner, ear_*_tip_pivot > ear_*_tip } } }",
+    "animatedParts": {
+      "mochi_root": "NOT animated by clips. Gameplay moves it across tiles and rotates it (Y) to face the travel direction.",
+      "body_pivot": "Owns the clip motion: hop arc (localPosition Y), squash and stretch (localScale, pivot at ground so feet stay planted), breathing, tummy rumble, spin and pitch.",
+      "head_pivot": "Nod, tilt, look. Ears, eyes, brows and mouth ride on it.",
+      "ear_*_pivot / ear_*_tip_pivot": "Ear twitch and follow-through. Tip rotates later than the base for secondary motion.",
+      "tail_pivot": "Wiggle (localEulerAngles Y).",
+      "arm_*_pivot": "Win cheer, eat hold, worried paws.",
+      "leg_*_pivot": "Hop kick and sit tuck.",
+      "eye_l/eye_r": "Blink via localScale Y. eye_shine_* toggled with active."
+    }
+  }
+}

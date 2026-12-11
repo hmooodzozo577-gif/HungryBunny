@@ -1,0 +1,26 @@
+{
+  "asset": "GrassTile",
+  "version": 1,
+  "kind": "floor",
+  "units": "tiles. Pivot = ground centre. Top surface at y = 0.",
+  "budget": 6,
+  "footprint": [1.0, 1.0],
+  "height": 0.0,
+  "topViewNote": "Soft green slab with three tiny cone tufts. A and B are one shade apart and placed in a checkerboard; the difference is felt more than seen.",
+  "variantRule": "A where (col + row) is even, B where odd. Used for the margin ring and under hedges.",
+  "variants": {
+    "A": {"parts": [
+      {"name":"grass_base","primitive":"cube","parent":null,"pos":[0,-0.05,0],"rot":[0,0,0],"scale":[1.0,0.1,1.0],"color":"#8FD16B","material":"matte"},
+      {"name":"tuft_a","primitive":"cone","parent":null,"pos":[-0.28,0.04,0.2],"rot":[0,0,8],"scale":[0.05,0.04,0.05],"color":"#6DB554","material":"matte"},
+      {"name":"tuft_b","primitive":"cone","parent":null,"pos":[-0.22,0.035,0.26],"rot":[0,0,-10],"scale":[0.04,0.035,0.04],"color":"#6DB554","material":"matte"},
+      {"name":"tuft_c","primitive":"cone","parent":null,"pos":[0.3,0.04,-0.28],"rot":[0,0,5],"scale":[0.05,0.04,0.05],"color":"#6DB554","material":"matte"}
+    ]},
+    "B": {"parts": [
+      {"name":"grass_base","primitive":"cube","parent":null,"pos":[0,-0.05,0],"rot":[0,0,0],"scale":[1.0,0.1,1.0],"color":"#86C963","material":"matte"},
+      {"name":"tuft_a","primitive":"cone","parent":null,"pos":[0.3,0.04,0.25],"rot":[0,0,-6],"scale":[0.05,0.04,0.05],"color":"#6DB554","material":"matte"},
+      {"name":"tuft_b","primitive":"cone","parent":null,"pos":[0.24,0.035,0.3],"rot":[0,0,10],"scale":[0.04,0.035,0.04],"color":"#6DB554","material":"matte"},
+      {"name":"tuft_c","primitive":"cone","parent":null,"pos":[-0.26,0.04,-0.24],"rot":[0,0,-5],"scale":[0.05,0.04,0.05],"color":"#6DB554","material":"matte"}
+    ]}
+  },
+  "jitter": {"instance":{"rotationY":{"choices":[0,90,180,270]},"colorShiftHSV":{"h":[-0.005,0.005],"s":[-0.02,0.02],"v":[-0.03,0.03]}},"perPart":{"tuft_*":{"positionXZ":[-0.1,0.1],"scale":[0.8,1.3]}}}
+}

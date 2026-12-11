@@ -1,0 +1,34 @@
+{
+  "asset": "Flower",
+  "version": 1,
+  "kind": "decor",
+  "units": "tiles. Pivot = ground centre.",
+  "budget": 15,
+  "footprint": [0.17, 0.17],
+  "height": 0.24,
+  "topViewNote": "Five radial petals around a bright centre: a coloured star with a dot, clear from above.",
+  "variantRule": "Pink, Lavender, Yellow. Theme weights: SunnyMeadow 40/20/40, BlossomGarden 50/45/5, GoldenHour 35/10/55.",
+  "parts": [
+    {"name":"flower_stem","primitive":"cylinder","parent":null,"pos":[0,0.1,0],"rot":[0,0,0],"scale":[0.02,0.1,0.02],"color":"#4FAF54","material":"matte"},
+    {"name":"flower_leaf_a","primitive":"capsule","parent":null,"pos":[0.035,0.065,0],"rot":[0,0,-55],"scale":[0.035,0.035,0.012],"color":"#4FAF54","material":"soft"},
+    {"name":"flower_leaf_b","primitive":"capsule","parent":null,"pos":[-0.03,0.05,0.01],"rot":[0,90,50],"scale":[0.035,0.035,0.012],"color":"#4FAF54","material":"soft"},
+    {"name":"flower_center","primitive":"sphere","parent":null,"pos":[0,0.228,0],"rot":[0,0,0],"scale":[0.05,0.04,0.05],"color":"#FFC93C","material":"soft"},
+    {"name":"petal_0","primitive":"sphere","parent":null,"pos":[0,0.215,0.045],"rot":[0,0,0],"scale":[0.045,0.03,0.06],"color":"#FF8FB8","material":"soft"},
+    {"name":"petal_1","primitive":"sphere","parent":null,"pos":[0.0428,0.215,0.0139],"rot":[0,72,0],"scale":[0.045,0.03,0.06],"color":"#FF8FB8","material":"soft"},
+    {"name":"petal_2","primitive":"sphere","parent":null,"pos":[0.0264,0.215,-0.0364],"rot":[0,144,0],"scale":[0.045,0.03,0.06],"color":"#FF8FB8","material":"soft"},
+    {"name":"petal_3","primitive":"sphere","parent":null,"pos":[-0.0264,0.215,-0.0364],"rot":[0,216,0],"scale":[0.045,0.03,0.06],"color":"#FF8FB8","material":"soft"},
+    {"name":"petal_4","primitive":"sphere","parent":null,"pos":[-0.0428,0.215,0.0139],"rot":[0,288,0],"scale":[0.045,0.03,0.06],"color":"#FF8FB8","material":"soft"}
+  ],
+  "variants": {
+    "Pink": {"overrides": {}},
+    "Lavender": {"overrides": {
+      "petal_0":{"color":"#B79BFF"},"petal_1":{"color":"#B79BFF"},"petal_2":{"color":"#B79BFF"},"petal_3":{"color":"#B79BFF"},"petal_4":{"color":"#B79BFF"}
+    }},
+    "Yellow": {"overrides": {
+      "petal_0":{"color":"#FFD84D"},"petal_1":{"color":"#FFD84D"},"petal_2":{"color":"#FFD84D"},"petal_3":{"color":"#FFD84D"},"petal_4":{"color":"#FFD84D"},
+      "flower_center":{"color":"#FF9A3C"}
+    }}
+  },
+  "jitter": {"instance":{"rotationY":[0,360],"scale":[0.85,1.25],"positionXZ":[-0.04,0.04]},"clusterRule":"Place in clusters of 2 to 4, 0.12 to 0.2 tiles apart."},
+  "animationNote": "Static. For a breeze, rotate the whole instance root about Z by +-3 degrees over 3 s (easeInOut loop); no extra parts are needed."
+}

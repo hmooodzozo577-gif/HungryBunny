@@ -1,0 +1,64 @@
+{
+  "asset": "HungryBunnyLighting",
+  "version": 1,
+  "units": "Rotations are Unity Euler degrees (Z, X, Y order). Colours sRGB hex. Unity Built-in / URP, Linear colour space, Forward.",
+  "camera": {
+    "type": "Orthographic",
+    "views": {
+      "top":   {"rotation":[90,0,0],  "note":"Default. Screen up = +Z, screen right = +X."},
+      "tilt65":{"rotation":[65,0,0],  "note":"Optional. Camera sits on the -Z side looking toward +Z, pitched 65 degrees down."}
+    },
+    "orthographicSize": 8.4,
+    "fieldTiles": [25, 15],
+    "framing": "orthographicSize 8.4 shows 29.9 x 16.8 tiles at 1920x1080 (64 px per tile). The 25 x 15 field is centred, leaving a visible grass margin of 2.4 tiles left and right and 0.9 tile top and bottom. Decor lives in those margins.",
+    "hudSafeZone": "Top 2 tile rows (rows 0 and 1) plus the margin above them. No tall props there.",
+    "clipPlanes": [0.3, 60]
+  },
+  "themes": {
+    "SunnyMeadow": {
+      "directional": {"rotation":[50,35,0],"color":"#FFF3D6","intensity":0.95,"shadowType":"SoftShadows","shadowStrength":0.55,"shadowResolution":2048,"shadowBias":0.02,"shadowNormalBias":0.4,"shadowNearPlane":0.2,"shadowDistance":40,"softnessRadius":3.0,"cascades":1},
+      "ambient": {"mode":"Flat","color":"#B9D3F2","intensity":0.5},
+      "background": "#8FD16B",
+      "fog": null,
+      "post": {"bloom":{"threshold":1.05,"intensity":0.20},"vignette":{"intensity":0.12,"color":"#2E8A45"},"colorGrade":{"temperature":4,"saturation":6}},
+      "shadowLength": "0.8 tall hedge casts 0.67 tile shadow"
+    },
+    "BlossomGarden": {
+      "directional": {"rotation":[58,25,0],"color":"#FFEAF2","intensity":0.9,"shadowType":"SoftShadows","shadowStrength":0.48,"shadowResolution":2048,"shadowBias":0.02,"shadowNormalBias":0.4,"shadowNearPlane":0.2,"shadowDistance":40,"softnessRadius":4.0,"cascades":1},
+      "ambient": {"mode":"Flat","color":"#D7C9F2","intensity":0.55},
+      "background": "#9AD68C",
+      "fog": null,
+      "post": {"bloom":{"threshold":1.0,"intensity":0.28},"vignette":{"intensity":0.16,"color":"#7B5BA8"},"colorGrade":{"temperature":-3,"saturation":8}},
+      "shadowLength": "0.8 tall hedge casts 0.5 tile shadow"
+    },
+    "GoldenHour": {
+      "directional": {"rotation":[32,58,0],"color":"#FFB86B","intensity":1.05,"shadowType":"SoftShadows","shadowStrength":0.62,"shadowResolution":2048,"shadowBias":0.02,"shadowNormalBias":0.4,"shadowNearPlane":0.2,"shadowDistance":40,"softnessRadius":2.5,"cascades":1},
+      "ambient": {"mode":"Flat","color":"#E8B994","intensity":0.45},
+      "background": "#A9C95E",
+      "fog": null,
+      "post": {"bloom":{"threshold":0.95,"intensity":0.35},"vignette":{"intensity":0.26,"color":"#C2531F"},"colorGrade":{"temperature":14,"saturation":4}},
+      "shadowLength": "0.8 tall hedge casts 1.28 tile shadow. Long shadows add tension but stay lighter than path_edge so corridors never go dark."
+    }
+  },
+  "urgencyOverlay": {
+    "when": "timer < 10 s",
+    "vignetteIntensityRamp": {"from":0.0,"to":0.18,"duration":1.0,"ease":"easeInOut"},
+    "vignetteColor": "#FF4B4B",
+    "note": "Adds on top of the theme vignette. Pulses with the tick SFX, see vfx.json timer_low_pulse."
+  },
+  "contactShadows": {
+    "method": "Part shadow_skirt (flat cube, material shadow_blob) under every hedge, plus realtime directional shadow.",
+    "why": "In pure top-down the realtime shadow disappears behind the hedge height. The skirt gives a soft 0.06 tile dark rim so walls read at any angle.",
+    "skirtSize": 1.12,
+    "skirtColor": "#2F4A2A",
+    "alpha": 0.22,
+    "note": "One skirt colour (palette shadow_tint) multiplies over both grass and path, so no per-ground variant is needed."
+  },
+  "unityNotes": [
+    "Directional light: Mode Realtime, Render Mode Auto. Shadow type Soft, Strength per theme.",
+    "Environment: Skybox none, Ambient Source Color, Flat colour per theme.",
+    "Camera: Clear Flags Solid Colour using theme background. Orthographic, no HDR needed, MSAA 4x.",
+    "Swap theme at maze start by lerping directional rotation, colour, intensity and ambient colour over 1.0 s inside the hedge-shift transition."
+  ],
+  "previewApproximation": "The design board uses Three.js with legacy light units (matches Unity intensities), PCF soft shadows, no bloom and no vignette. Shadow strength and post effects are described, not rendered."
+}

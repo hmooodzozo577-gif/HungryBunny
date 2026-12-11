@@ -1,0 +1,230 @@
+{
+  "asset": "HungryBunnyUI",
+  "version": 1,
+  "reference": {
+    "resolution": [1920, 1080],
+    "canvasScaler": "Scale With Screen Size, reference 1920 x 1080, match width or height 0.5",
+    "units": "px at reference resolution. anchoredPosition y is positive up (Unity UI). Rotations in degrees, positive is counter-clockwise (Unity UI).",
+    "svgImport": "SVGs use only paths, rects, circles, ellipses, lines, gradients and opacity (no filters, no CSS, no text). Import with Unity Vector Graphics (Sprite Type: Vector, 4x sample count) or rasterise at 2x. Layers inside a file are g elements with ids; split them into separate sprites where a clip animates them (pendulum, pulse_ring, glow, pips)."
+  },
+  "animationConvention": "Animation = {name, loop, duration, tracks:[{target, property, keys:[{t, v, ease}]}]}. target is an element path (panel/title). Properties: anchoredPosition [x,y] as an OFFSET from the element's layout rest position (y up), localScale [x,y], rotationZ degrees counter-clockwise, alpha 0..1, color hex. Easing names as in animations_mochi.json. Before its first key a track holds its first value, after its last key it holds its last value.",
+  "fonts": [
+    {"family": "Lilita One", "license": "SIL OFL 1.1", "use": "Banner and panel titles, logo companion"},
+    {"family": "Fredoka", "license": "SIL OFL 1.1", "use": "Timer digits, labels, buttons", "weights": [500, 600, 700]},
+    {"family": "Nunito", "license": "SIL OFL 1.1", "use": "Body copy, captions", "weights": [400, 600, 700]}
+  ],
+  "textStyles": {
+    "timerDigits": {"font":"Fredoka","weight":700,"size":48,"tracking":1,"lineHeight":1.0,"color":"#4B2E2A","align":"center","tabularWidthPx":28,"sample":"00:42",
+      "states":{"urgent":{"color":"#FF4B4B","shadow":{"color":"#FF8A8A","x":0,"y":0,"blur":10,"alpha":0.8}}}},
+    "mazeLabel": {"font":"Fredoka","weight":600,"size":26,"tracking":0.5,"color":"#FFF3D6","align":"center","shadow":{"color":"#4B2E2A","x":0,"y":2,"blur":0,"alpha":1},"sample":"Maze 1 / 3"},
+    "bannerShift": {"font":"Lilita One","weight":400,"size":56,"tracking":3,"case":"upper","color":"#FFF3D6","outline":{"color":"#4B2E2A","width":5},"shadow":{"color":"#25773B","x":0,"y":4,"blur":0,"alpha":0.6},"align":"center","sample":"HEDGES SHIFTED!"},
+    "panelTitleWin": {"font":"Lilita One","weight":400,"size":76,"tracking":2,"case":"upper","color":"#3FA655","outline":{"color":"#4B2E2A","width":6},"shadow":{"color":"#F0DFB5","x":0,"y":5,"blur":0,"alpha":1},"align":"center","sample":"YOU WIN!"},
+    "panelTitleLose": {"font":"Lilita One","weight":400,"size":70,"tracking":2,"case":"upper","color":"#FF4B4B","outline":{"color":"#4B2E2A","width":6},"shadow":{"color":"#F0DFB5","x":0,"y":5,"blur":0,"alpha":1},"align":"center","sample":"GAME OVER!"},
+    "panelBody": {"font":"Nunito","weight":700,"size":36,"tracking":0,"lineHeight":1.2,"color":"#4B2E2A","align":"center","maxWidth":600,"sample":"Mochi got the carrot!"},
+    "buttonLabel": {"font":"Fredoka","weight":600,"size":40,"tracking":1,"color":"#FFFFFF","outline":{"color":"#25773B","width":4},"shadow":{"color":"#25773B","x":0,"y":3,"blur":0,"alpha":1},"align":"center","sample":"Play Again",
+      "states":{"hover":{},"pressed":{"offsetY":-6},"disabled":{"color":"#5E6B5A","outline":null,"shadow":null}}},
+    "buttonLabelSecondary": {"font":"Fredoka","weight":600,"size":40,"tracking":1,"color":"#FFF3D6","outline":{"color":"#4B2E2A","width":4},"shadow":{"color":"#4B2E2A","x":0,"y":3,"blur":0,"alpha":1},"align":"center","sample":"Quit"},
+    "caption": {"font":"Nunito","weight":600,"size":24,"color":"#4B2E2A","align":"left","sample":"Reach the carrot before the clock chimes."},
+    "version": {"font":"Nunito","weight":600,"size":20,"color":"#FFF3D6","shadow":{"color":"#4B2E2A","x":0,"y":2,"blur":0,"alpha":0.8},"align":"right","sample":"v0.1"}
+  },
+  "sprites": {
+    "timer": {
+      "size":[300,188],"pivot":[0.5,1],
+      "note":"Every layer is its own 300 x 188 sprite on the same canvas, so all layers sit at the same RectTransform (0,0) and stack in this order, back to front.",
+      "layers":{
+        "glow":{"file":"ui_timer_glow.svg","state":"urgent only"},
+        "pulse_ring":{"file":"ui_timer_pulse_ring.svg","state":"urgent only, particle sprite"},
+        "frame":{"file":"ui_timer_frame.svg","state":"both"},
+        "glass_normal":{"file":"ui_timer_glass_normal.svg","state":"normal"},
+        "glass_urgent":{"file":"ui_timer_glass_urgent.svg","state":"urgent"},
+        "pendulum":{"file":"ui_timer_pendulum.svg","state":"both","pivotPx":[150,128],"pivotNormalised":[0.5,0.319]}
+      },
+      "normalState":["frame","glass_normal","pendulum","digits"],
+      "urgentState":["glow","pulse_ring","frame","glass_urgent","pendulum","digits"],
+      "digitsRect":{"center":[150,94],"size":[172,48]}
+    },
+    "mazeIndicator": {"file":"ui_maze_indicator.svg","size":[300,64],"pivot":[0,1],"labelRect":{"center":[97,32],"size":[170,44]},"pipCentersPx":[[210,32],[244,32],[278,32]],"pipDisplaySize":26},
+    "pipStates": {"file":"ui_pip_states.svg","size":[180,60],"cells":{"done":[0,0,60,60],"current":[60,0,60,60],"todo":[120,0,60,60]}},
+    "bannerShift": {"file":"ui_banner_shift.svg","size":[780,130],"pivot":[0.5,1],"textRect":{"center":[390,68],"size":[640,70]}},
+    "panelWin": {"file":"ui_panel_win.svg","size":[760,520],"nineSlice":{"left":56,"bottom":56,"right":56,"top":56},"pixelsPerUnit":1},
+    "panelLose": {"file":"ui_panel_lose.svg","size":[760,500],"nineSlice":{"left":56,"bottom":56,"right":56,"top":56},"pixelsPerUnit":1},
+    "buttonNormal": {"file":"ui_button_normal.svg","size":[320,96],"nineSlice":{"left":40,"bottom":44,"right":40,"top":40}},
+    "buttonHover": {"file":"ui_button_hover.svg","size":[320,96],"nineSlice":{"left":40,"bottom":44,"right":40,"top":40}},
+    "buttonPressed": {"file":"ui_button_pressed.svg","size":[320,96],"nineSlice":{"left":40,"bottom":44,"right":40,"top":40}},
+    "buttonDisabled": {"file":"ui_button_disabled.svg","size":[320,96],"nineSlice":{"left":40,"bottom":44,"right":40,"top":40}},
+    "buttonSecondary": {"file":"ui_button_secondary.svg","size":[320,96],"nineSlice":{"left":40,"bottom":44,"right":40,"top":40}},
+    "mochiHappy": {"file":"ui_mochi_happy.svg","size":[160,160]},
+    "mochiSad": {"file":"ui_mochi_sad.svg","size":[160,160]},
+    "logo": {"file":"ui_logo.svg","size":[780,570],"pivot":[0.5,1]},
+    "appIcon": {"file":"ui_app_icon.svg","size":[512,512],"exports":[1024,512,256,128,64,32]}
+  },
+  "buttonStates": {
+    "note": "Button transition is Sprite Swap plus the scale animations below. Label offset applies to the label RectTransform.",
+    "normal": {"sprite":"buttonNormal","labelOffsetY":0,"scale":1.0},
+    "hover": {"sprite":"buttonHover","labelOffsetY":0,"scale":1.06},
+    "pressed": {"sprite":"buttonPressed","labelOffsetY":-6,"scale":0.96},
+    "disabled": {"sprite":"buttonDisabled","labelOffsetY":0,"scale":1.0,"interactable":false},
+    "buttonSecondaryTints": {"normal":"#FFFFFF","hover":"#FFE8CC","pressed":"#D9C2A8","disabled":"#C8C0B8"}
+  },
+  "layout": {
+    "timer": {"anchor":"top center","pivot":[0.5,1],"anchoredPosition":[0,0],"size":[300,188],"note":"All six layers share this RectTransform. The frame itself is 240 x 128, which fits the top 2 tiles (128 px at 64 px per tile). The 30 px margin is glow only."},
+    "mazeIndicator": {"anchor":"top left","pivot":[0,1],"anchoredPosition":[32,-28],"size":[300,64]},
+    "bannerShift": {"anchor":"top center","pivot":[0.5,1],"anchoredPosition":[0,-190],"size":[780,130],"note":"Sits below the timer frame, over the grass margin and the first corridor row. Never over the carrot or start tile in any maze."},
+    "winPanel": {"anchor":"middle center","size":[760,520],"children":{"title":{"style":"panelTitleWin","pos":[0,190],"text":"YOU WIN!"},"icon":{"sprite":"mochiHappy","pos":[0,70],"size":[160,160]},"body":{"style":"panelBody","pos":[0,-60],"text":"Mochi got the carrot!"},"button":{"sprite":"buttonNormal","pos":[0,-170],"size":[320,96],"label":"Play Again","labelStyle":"buttonLabel"}}},
+    "losePanel": {"anchor":"middle center","size":[760,500],"children":{"title":{"style":"panelTitleLose","pos":[0,175],"text":"GAME OVER!"},"icon":{"sprite":"mochiSad","pos":[0,60],"size":[160,160]},"body":{"style":"panelBody","pos":[0,-55],"text":"Mochi is still hungry!"},"button":{"sprite":"buttonNormal","pos":[0,-160],"size":[320,96],"label":"Try Again","labelStyle":"buttonLabel"}}},
+    "backdrop": {"colour":"#4B2E2A","alphaWin":0.45,"alphaLose":0.5,"note":"Full-screen Image behind panels. Blocks raycasts to the game."},
+    "titleScreen": {
+      "background": "Live 3D garden (Maze 1 theme, hedges only, no timer), Mochi idles bottom right at 1.2x scale, carrot spins bottom left. Camera tilt65.",
+      "logo": {"sprite":"logo","anchor":"top center","pivot":[0.5,1],"anchoredPosition":[0,-30],"scale":0.95},
+      "startButton": {"sprite":"buttonNormal","anchor":"top center","anchoredPosition":[0,-690],"size":[320,96],"label":"Start","labelStyle":"buttonLabel"},
+      "quitButton": {"sprite":"buttonSecondary","anchor":"top center","anchoredPosition":[0,-810],"size":[320,96],"label":"Quit","labelStyle":"buttonLabelSecondary"},
+      "version": {"style":"version","anchor":"bottom right","anchoredPosition":[-24,20]}
+    }
+  },
+  "animations": [
+    {
+      "name":"timer_enter","loop":false,"duration":0.5,
+      "tracks":[
+        {"target":"timer","property":"anchoredPosition","keys":[{"t":0,"v":[0,160],"ease":"back"},{"t":0.5,"v":[0,0],"ease":"linear"}]},
+        {"target":"timer","property":"alpha","keys":[{"t":0,"v":0,"ease":"linear"},{"t":0.2,"v":1,"ease":"linear"},{"t":0.5,"v":1,"ease":"linear"}]}
+      ]
+    },
+    {
+      "name":"timer_pendulum_normal","loop":true,"duration":2.0,
+      "tracks":[{"target":"timer/pendulum","property":"rotationZ","keys":[{"t":0,"v":14,"ease":"easeInOut"},{"t":1.0,"v":-14,"ease":"easeInOut"},{"t":2.0,"v":14,"ease":"linear"}]}]
+    },
+    {
+      "name":"timer_digit_pop","loop":false,"duration":0.14,
+      "note":"Every whole second in the normal state, on the digits only.",
+      "tracks":[{"target":"timer/digits","property":"localScale","keys":[{"t":0,"v":[1,1],"ease":"easeOut"},{"t":0.05,"v":[1.04,1.04],"ease":"easeIn"},{"t":0.14,"v":[1,1],"ease":"linear"}]}]
+    },
+    {
+      "name":"timer_urgent_enter","loop":false,"duration":0.25,
+      "note":"Timer crosses 10.00 s. Cross-fade the normal sprite out and the urgent sprite in, recolour digits.",
+      "tracks":[
+        {"target":"timer/glass_normal","property":"alpha","keys":[{"t":0,"v":1,"ease":"easeOut"},{"t":0.25,"v":0,"ease":"linear"}]},
+        {"target":"timer/glass_urgent","property":"alpha","keys":[{"t":0,"v":0,"ease":"easeOut"},{"t":0.25,"v":1,"ease":"linear"}]},
+        {"target":"timer/glow","property":"alpha","keys":[{"t":0,"v":0,"ease":"easeOut"},{"t":0.25,"v":0.35,"ease":"linear"}]},
+        {"target":"timer/digits","property":"color","keys":[{"t":0,"v":"#4B2E2A","ease":"easeOut"},{"t":0.25,"v":"#FF4B4B","ease":"linear"}]},
+        {"target":"timer/digits","property":"localScale","keys":[{"t":0,"v":[1,1],"ease":"back"},{"t":0.25,"v":[1.12,1.12],"ease":"linear"}]}
+      ]
+    },
+    {
+      "name":"timer_urgent_loop","loop":true,"duration":1.0,
+      "note":"Runs while the timer is under 10 s; restart at each whole-second tick so shake and tick sound line up. In the last 3 seconds play it at speed 2 (0.5 s period).",
+      "tracks":[
+        {"target":"timer/glow","property":"alpha","keys":[{"t":0,"v":0.35,"ease":"easeInOut"},{"t":0.25,"v":0.9,"ease":"easeInOut"},{"t":1.0,"v":0.35,"ease":"linear"}]},
+        {"target":"timer/digits","property":"localScale","keys":[{"t":0,"v":[1,1],"ease":"easeOut"},{"t":0.12,"v":[1.12,1.12],"ease":"easeOut"},{"t":0.3,"v":[1,1],"ease":"linear"},{"t":1.0,"v":[1,1],"ease":"linear"}]},
+        {"target":"timer","property":"anchoredPosition","keys":[{"t":0,"v":[0,0],"ease":"linear"},{"t":0.03,"v":[3,0],"ease":"linear"},{"t":0.07,"v":[-3,0],"ease":"linear"},{"t":0.11,"v":[2,0],"ease":"linear"},{"t":0.15,"v":[-2,0],"ease":"linear"},{"t":0.2,"v":[1,0],"ease":"linear"},{"t":0.25,"v":[0,0],"ease":"linear"},{"t":1.0,"v":[0,0],"ease":"linear"}]},
+        {"target":"timer","property":"rotationZ","keys":[{"t":0,"v":0,"ease":"linear"},{"t":0.03,"v":1,"ease":"linear"},{"t":0.07,"v":-1,"ease":"linear"},{"t":0.11,"v":0.7,"ease":"linear"},{"t":0.15,"v":-0.7,"ease":"linear"},{"t":0.25,"v":0,"ease":"linear"},{"t":1.0,"v":0,"ease":"linear"}]},
+        {"target":"timer/pendulum","property":"rotationZ","keys":[{"t":0,"v":22,"ease":"easeInOut"},{"t":0.5,"v":-22,"ease":"easeInOut"},{"t":1.0,"v":22,"ease":"linear"}]},
+        {"target":"timer/pulse_ring","property":"localScale","keys":[{"t":0,"v":[1,1],"ease":"easeOut"},{"t":0.8,"v":[1.6,1.6],"ease":"linear"},{"t":1.0,"v":[1.6,1.6],"ease":"linear"}]},
+        {"target":"timer/pulse_ring","property":"alpha","keys":[{"t":0,"v":0.55,"ease":"easeOut"},{"t":0.8,"v":0,"ease":"linear"},{"t":1.0,"v":0,"ease":"linear"}]}
+      ]
+    },
+    {
+      "name":"timer_exit","loop":false,"duration":0.3,
+      "tracks":[
+        {"target":"timer","property":"localScale","keys":[{"t":0,"v":[1,1],"ease":"easeIn"},{"t":0.3,"v":[0.8,0.8],"ease":"linear"}]},
+        {"target":"timer","property":"alpha","keys":[{"t":0,"v":1,"ease":"easeIn"},{"t":0.3,"v":0,"ease":"linear"}]}
+      ]
+    },
+    {
+      "name":"maze_indicator_enter","loop":false,"duration":0.4,
+      "tracks":[{"target":"mazeIndicator","property":"anchoredPosition","keys":[{"t":0,"v":[-320,0],"ease":"back"},{"t":0.4,"v":[0,0],"ease":"linear"}]}]
+    },
+    {
+      "name":"pip_advance","loop":false,"duration":0.4,
+      "note":"Played at transition t = 0.88. Previous pip swaps to done at 0.1, next pip swaps to current at 0.1.",
+      "tracks":[
+        {"target":"mazeIndicator/pip_prev","property":"localScale","keys":[{"t":0,"v":[1,1],"ease":"easeOut"},{"t":0.12,"v":[1.35,1.35],"ease":"back"},{"t":0.4,"v":[1,1],"ease":"linear"}]},
+        {"target":"mazeIndicator/pip_next","property":"localScale","keys":[{"t":0,"v":[1,1],"ease":"easeOut"},{"t":0.15,"v":[1.4,1.4],"ease":"back"},{"t":0.4,"v":[1,1],"ease":"linear"}]}
+      ]
+    },
+    {
+      "name":"pip_current_pulse","loop":true,"duration":1.2,
+      "tracks":[{"target":"mazeIndicator/pip_current","property":"localScale","keys":[{"t":0,"v":[1,1],"ease":"easeInOut"},{"t":0.6,"v":[1.12,1.12],"ease":"easeInOut"},{"t":1.2,"v":[1,1],"ease":"linear"}]}]
+    },
+    {
+      "name":"banner_shift","loop":false,"duration":1.4,
+      "note":"In 0.35 s with overshoot, hold 0.7 s with a 4 px float, out 0.35 s. Starts at transition t = 1.0. Offsets are relative to the rest position in layout.bannerShift.",
+      "tracks":[
+        {"target":"banner","property":"anchoredPosition","keys":[{"t":0,"v":[0,150],"ease":"back"},{"t":0.35,"v":[0,0],"ease":"easeInOut"},{"t":0.7,"v":[0,4],"ease":"easeInOut"},{"t":1.05,"v":[0,0],"ease":"easeIn"},{"t":1.4,"v":[0,60],"ease":"linear"}]},
+        {"target":"banner","property":"localScale","keys":[{"t":0,"v":[0.8,0.8],"ease":"back"},{"t":0.35,"v":[1,1],"ease":"linear"},{"t":1.05,"v":[1,1],"ease":"easeIn"},{"t":1.4,"v":[0.95,0.95],"ease":"linear"}]},
+        {"target":"banner","property":"alpha","keys":[{"t":0,"v":0,"ease":"easeOut"},{"t":0.2,"v":1,"ease":"linear"},{"t":1.05,"v":1,"ease":"easeIn"},{"t":1.4,"v":0,"ease":"linear"}]}
+      ]
+    },
+    {
+      "name":"panel_win_in","loop":false,"duration":1.1,
+      "note":"Stagger: backdrop 0, panel 0, title 0.15, icon 0.25, body 0.35, button 0.5. Icon then loops panel_win_icon_bounce.",
+      "tracks":[
+        {"target":"backdrop","property":"alpha","keys":[{"t":0,"v":0,"ease":"linear"},{"t":0.4,"v":0.45,"ease":"linear"}]},
+        {"target":"panel","property":"localScale","keys":[{"t":0,"v":[0.6,0.6],"ease":"back"},{"t":0.5,"v":[1,1],"ease":"linear"}]},
+        {"target":"panel","property":"alpha","keys":[{"t":0,"v":0,"ease":"easeOut"},{"t":0.25,"v":1,"ease":"linear"}]},
+        {"target":"panel/title","property":"anchoredPosition","keys":[{"t":0.15,"v":[0,60],"ease":"back"},{"t":0.5,"v":[0,0],"ease":"linear"}]},
+        {"target":"panel/title","property":"alpha","keys":[{"t":0.15,"v":0,"ease":"easeOut"},{"t":0.35,"v":1,"ease":"linear"}]},
+        {"target":"panel/icon","property":"localScale","keys":[{"t":0.25,"v":[0,0],"ease":"back"},{"t":0.65,"v":[1,1],"ease":"linear"}]},
+        {"target":"panel/body","property":"alpha","keys":[{"t":0.35,"v":0,"ease":"linear"},{"t":0.65,"v":1,"ease":"linear"}]},
+        {"target":"panel/button","property":"localScale","keys":[{"t":0.5,"v":[0.6,0.6],"ease":"back"},{"t":0.8,"v":[1,1],"ease":"linear"}]},
+        {"target":"panel/button","property":"alpha","keys":[{"t":0.5,"v":0,"ease":"easeOut"},{"t":0.65,"v":1,"ease":"linear"}]}
+      ]
+    },
+    {
+      "name":"panel_win_icon_bounce","loop":true,"duration":0.9,
+      "tracks":[{"target":"panel/icon","property":"anchoredPosition","keys":[{"t":0,"v":[0,0],"ease":"easeOut"},{"t":0.45,"v":[0,14],"ease":"easeIn"},{"t":0.9,"v":[0,0],"ease":"linear"}]}]
+    },
+    {
+      "name":"panel_lose_in","loop":false,"duration":1.2,
+      "note":"Starts at lose clip 1.6 s (event game:show_lose_panel). Slower and heavier than the win panel.",
+      "tracks":[
+        {"target":"backdrop","property":"alpha","keys":[{"t":0,"v":0,"ease":"linear"},{"t":0.4,"v":0.5,"ease":"linear"}]},
+        {"target":"panel","property":"anchoredPosition","keys":[{"t":0,"v":[0,-140],"ease":"easeOut"},{"t":0.45,"v":[0,0],"ease":"linear"}]},
+        {"target":"panel","property":"alpha","keys":[{"t":0,"v":0,"ease":"easeOut"},{"t":0.3,"v":1,"ease":"linear"}]},
+        {"target":"panel/title","property":"anchoredPosition","keys":[{"t":0.3,"v":[0,0],"ease":"linear"},{"t":0.35,"v":[-8,0],"ease":"linear"},{"t":0.4,"v":[8,0],"ease":"linear"},{"t":0.45,"v":[-6,0],"ease":"linear"},{"t":0.5,"v":[6,0],"ease":"linear"},{"t":0.55,"v":[0,0],"ease":"linear"}]},
+        {"target":"panel/icon","property":"anchoredPosition","keys":[{"t":0.3,"v":[0,0],"ease":"easeOut"},{"t":0.9,"v":[0,-10],"ease":"linear"}]},
+        {"target":"panel/body","property":"alpha","keys":[{"t":0.45,"v":0,"ease":"linear"},{"t":0.8,"v":1,"ease":"linear"}]},
+        {"target":"panel/button","property":"alpha","keys":[{"t":0.7,"v":0,"ease":"easeOut"},{"t":1.0,"v":1,"ease":"linear"}]},
+        {"target":"panel/button","property":"localScale","keys":[{"t":0.7,"v":[0.8,0.8],"ease":"back"},{"t":1.0,"v":[1,1],"ease":"linear"}]}
+      ]
+    },
+    {
+      "name":"button_hover_in","loop":false,"duration":0.12,
+      "tracks":[{"target":"button","property":"localScale","keys":[{"t":0,"v":[1,1],"ease":"easeOut"},{"t":0.12,"v":[1.06,1.06],"ease":"linear"}]}]
+    },
+    {
+      "name":"button_hover_out","loop":false,"duration":0.1,
+      "tracks":[{"target":"button","property":"localScale","keys":[{"t":0,"v":[1.06,1.06],"ease":"easeIn"},{"t":0.1,"v":[1,1],"ease":"linear"}]}]
+    },
+    {
+      "name":"button_press","loop":false,"duration":0.08,
+      "tracks":[{"target":"button","property":"localScale","keys":[{"t":0,"v":[1.06,1.06],"ease":"easeIn"},{"t":0.08,"v":[0.96,0.96],"ease":"linear"}]}]
+    },
+    {
+      "name":"button_release","loop":false,"duration":0.15,
+      "note":"Fire the click event at t = 0. sfx button_click at t = 0.",
+      "tracks":[{"target":"button","property":"localScale","keys":[{"t":0,"v":[0.96,0.96],"ease":"back"},{"t":0.15,"v":[1.06,1.06],"ease":"linear"}]}]
+    },
+    {
+      "name":"title_enter","loop":false,"duration":1.4,
+      "tracks":[
+        {"target":"logo","property":"anchoredPosition","keys":[{"t":0,"v":[0,320],"ease":"bounce"},{"t":0.8,"v":[0,0],"ease":"linear"}]},
+        {"target":"startButton","property":"anchoredPosition","keys":[{"t":0.7,"v":[0,-120],"ease":"back"},{"t":1.1,"v":[0,0],"ease":"linear"}]},
+        {"target":"startButton","property":"alpha","keys":[{"t":0.7,"v":0,"ease":"easeOut"},{"t":0.9,"v":1,"ease":"linear"}]},
+        {"target":"quitButton","property":"anchoredPosition","keys":[{"t":0.9,"v":[0,-120],"ease":"back"},{"t":1.3,"v":[0,0],"ease":"linear"}]},
+        {"target":"quitButton","property":"alpha","keys":[{"t":0.9,"v":0,"ease":"easeOut"},{"t":1.1,"v":1,"ease":"linear"}]}
+      ]
+    },
+    {
+      "name":"title_idle","loop":true,"duration":2.4,
+      "tracks":[
+        {"target":"logo","property":"anchoredPosition","keys":[{"t":0,"v":[0,0],"ease":"easeInOut"},{"t":1.2,"v":[0,-8],"ease":"easeInOut"},{"t":2.4,"v":[0,0],"ease":"linear"}]},
+        {"target":"logo","property":"rotationZ","keys":[{"t":0,"v":-1,"ease":"easeInOut"},{"t":1.2,"v":1,"ease":"easeInOut"},{"t":2.4,"v":-1,"ease":"linear"}]}
+      ]
+    },
+    {
+      "name":"screen_fade","loop":false,"duration":0.25,
+      "note":"Scene changes: fade a black Image 0 to 1 (out) then 1 to 0 (in).",
+      "tracks":[{"target":"fade","property":"alpha","keys":[{"t":0,"v":0,"ease":"linear"},{"t":0.25,"v":1,"ease":"linear"}]}]
+    }
+  ]
+}

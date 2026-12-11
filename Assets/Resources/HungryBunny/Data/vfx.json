@@ -1,0 +1,126 @@
+{
+  "asset": "HungryBunnyVFX",
+  "version": 1,
+  "notes": "Field names follow the Unity ParticleSystem inspector. Ranges are [min,max] (Random Between Two Constants). Curves are lists of [t,value] keys with t in 0..1 of lifetime (smooth tangent). Gradients are stops {t, color, alpha}. Renderer meshes are the low-poly kit primitives (no sprite textures). Particle material: Unlit, transparent where alpha < 1, flat colour from vertex colour. The design board plays these presets with a small CPU simulator that reads exactly these fields (it ignores noise, collision and sorting).",
+  "effects": [
+    {
+      "id": "dust_puff",
+      "description": "Soft low-poly puffs kicked up when Mochi lands from a hop, spawns, or lands from the win jump.",
+      "trigger": "Animation events vfx:dust_puff (hop_run 0.30, spawn 0.40, win 0.8 / 1.2 / 1.45). Spawn at Mochi feet, world space.",
+      "main": {"duration": 0.5, "looping": false, "startDelay": 0, "startLifetime": [0.35, 0.5], "startSpeed": [0.4, 0.9], "startSize": [0.12, 0.2], "startRotation": [0, 360], "startColor": ["#F2E2BF", "#FFF4E2"], "startAlpha": 0.85, "gravityModifier": -0.05, "simulationSpace": "World", "maxParticles": 16},
+      "emission": {"rateOverTime": 0, "bursts": [{"time": 0, "count": [5, 7]}]},
+      "shape": {"type": "Circle", "radius": 0.12, "radiusThickness": 0, "arc": 360, "rotation": [90, 0, 0], "position": [0, 0.03, 0]},
+      "limitVelocityOverLifetime": {"speed": 0.5, "dampen": 0.35},
+      "sizeOverLifetime": [[0, 0.4], [0.25, 1.0], [1, 0.2]],
+      "colorOverLifetime": [{"t": 0, "alpha": 0.85}, {"t": 0.6, "alpha": 0.5}, {"t": 1, "alpha": 0}],
+      "rotationOverLifetime": [-60, 60],
+      "renderer": {"mode": "Mesh", "mesh": "icosphere0", "material": "ParticleUnlitTransparent", "sortOrder": 5}
+    },
+    {
+      "id": "carrot_sparkle",
+      "description": "Two presets. ambient: gentle twinkles that make the carrot findable. burst: pop when collected.",
+      "trigger": "ambient loops while the Carrot idle clips play, parented to carrot_root. burst: animation events vfx:carrot_sparkle (Carrot eaten 0.0 and 1.0, Mochi eat 1.0, transition 1.30).",
+      "presets": {
+        "ambient": {
+          "main": {"duration": 1.0, "looping": true, "startLifetime": [0.7, 1.1], "startSpeed": [0.05, 0.15], "startSize": [0.03, 0.07], "startRotation": [0, 360], "startColor": ["#FFF1B0", "#FFB347"], "startAlpha": 1.0, "gravityModifier": -0.02, "simulationSpace": "Local", "maxParticles": 12},
+          "emission": {"rateOverTime": 6, "bursts": []},
+          "shape": {"type": "Sphere", "radius": 0.28, "radiusThickness": 1, "position": [0, 0.3, 0]},
+          "sizeOverLifetime": [[0, 0], [0.4, 1], [1, 0]],
+          "colorOverLifetime": [{"t": 0, "alpha": 0}, {"t": 0.3, "alpha": 1}, {"t": 1, "alpha": 0}],
+          "rotationOverLifetime": [90, 180],
+          "renderer": {"mode": "Mesh", "mesh": "cube", "meshRotation": [0, 0, 45], "meshScale": [1, 1, 0.25], "material": "ParticleUnlitTransparent", "sortOrder": 6}
+        },
+        "burst": {
+          "main": {"duration": 0.6, "looping": false, "startLifetime": [0.5, 0.9], "startSpeed": [1.2, 2.2], "startSize": [0.04, 0.1], "startRotation": [0, 360], "startColor": ["#FFF1B0", "#FFB347"], "startAlpha": 1.0, "gravityModifier": 0.3, "simulationSpace": "World", "maxParticles": 48},
+          "emission": {"rateOverTime": 0, "bursts": [{"time": 0, "count": 24}, {"time": 0.15, "count": 16}]},
+          "shape": {"type": "Sphere", "radius": 0.1, "radiusThickness": 1, "position": [0, 0.3, 0]},
+          "limitVelocityOverLifetime": {"speed": 1.5, "dampen": 0.1},
+          "sizeOverLifetime": [[0, 1], [1, 0]],
+          "colorOverLifetime": [{"t": 0, "alpha": 1}, {"t": 0.7, "alpha": 1}, {"t": 1, "alpha": 0}],
+          "rotationOverLifetime": [120, 360],
+          "renderer": {"mode": "Mesh", "mesh": "cube", "meshRotation": [0, 0, 45], "meshScale": [1, 1, 0.25], "material": "ParticleUnlitTransparent", "sortOrder": 6}
+        }
+      }
+    },
+    {
+      "id": "crumbs",
+      "description": "Orange crumbs flying off the carrot on each bite.",
+      "trigger": "Carrot eaten events vfx:crumbs at 0.30, 0.55, 0.80. Spawn at carrot_body_pivot height 0.3.",
+      "main": {"duration": 0.3, "looping": false, "startLifetime": [0.35, 0.55], "startSpeed": [0.8, 1.6], "startSize": [0.03, 0.06], "startRotation": [0, 360], "startColor": ["#FF8A1F", "#FFE6B8"], "startAlpha": 1.0, "gravityModifier": 1.0, "simulationSpace": "World", "maxParticles": 12},
+      "emission": {"rateOverTime": 0, "bursts": [{"time": 0, "count": 8}]},
+      "shape": {"type": "Cone", "angle": 35, "radius": 0.05, "rotation": [-90, 0, 0], "note": "Cone points along local -Z of carrot_root, toward Mochi"},
+      "sizeOverLifetime": [[0, 1], [1, 0.3]],
+      "colorOverLifetime": [{"t": 0, "alpha": 1}, {"t": 0.8, "alpha": 1}, {"t": 1, "alpha": 0}],
+      "renderer": {"mode": "Mesh", "mesh": "icosphere0", "material": "ParticleUnlitTransparent", "sortOrder": 6}
+    },
+    {
+      "id": "leaf_burst",
+      "description": "Leaves and petals thrown off the wave front when hedges sink and rise.",
+      "trigger": "Hedge-shift transition. Pass 1 at t = 0.30 (sink), pass 2 at t = 0.92 (rise, 60 percent count). Single emitter at the field centre (0,0,0); its Shape radius is driven by script along the wave (see transition.json).",
+      "main": {"duration": 0.6, "looping": false, "startLifetime": [0.7, 1.1], "startSpeed": [1.5, 3.5], "startSize": [0.1, 0.2], "startSize3D": [1, 0.2, 0.65], "startRotation": [0, 360], "startColor": ["#3FA655", "#62C265", "#2E8A45"], "startAlpha": 1.0, "gravityModifier": 0.35, "simulationSpace": "World", "maxParticles": 600},
+      "emission": {"rateOverTime": 380, "burstNote": "Pass 2 uses rateOverTime 228", "bursts": []},
+      "shape": {"type": "Circle", "radius": "animated 0 to 14", "radiusThickness": 0, "arc": 360, "rotation": [90, 0, 0], "position": [0, 0.4, 0], "alignToDirection": true},
+      "velocityOverLifetime": {"radial": [0.5, 1.2], "y": [0.5, 1.6]},
+      "noise": {"strength": 0.6, "frequency": 0.8, "scrollSpeed": 0.4},
+      "sizeOverLifetime": [[0, 0.5], [0.3, 1], [1, 0.2]],
+      "colorOverLifetime": [{"t": 0, "alpha": 1}, {"t": 0.7, "alpha": 1}, {"t": 1, "alpha": 0}],
+      "rotationOverLifetime": [-360, 360],
+      "accentColours": {"note": "5 percent of particles use the theme flower colours instead (petals): SunnyMeadow pink and yellow, BlossomGarden pink and lavender, GoldenHour yellow and pink."},
+      "renderer": {"mode": "Mesh", "mesh": "sphere", "material": "ParticleUnlitTransparent", "sortOrder": 7}
+    },
+    {
+      "id": "confetti",
+      "description": "Win celebration. A fountain plus a flat ring so it reads from above: in pure top-down, vertical motion is nearly invisible, so the ring throws pieces sideways.",
+      "trigger": "Mochi win clip event vfx:confetti at 0.5 s, at Mochi position. Runs 1.8 s.",
+      "systems": [
+        {
+          "name": "fountain",
+          "main": {"duration": 1.0, "looping": false, "startLifetime": [1.2, 1.8], "startSpeed": [3, 6], "startSize": [0.05, 0.09], "startSize3D": [1, 0.15, 1.6], "startRotation": [0, 360], "startColor": ["#FFCF4A", "#FF8FB8", "#B79BFF", "#FF8A1F", "#62C265", "#3FA655"], "startAlpha": 1.0, "gravityModifier": 1.0, "simulationSpace": "World", "maxParticles": 100},
+          "emission": {"rateOverTime": 40, "bursts": [{"time": 0, "count": 60}]},
+          "shape": {"type": "Cone", "angle": 60, "radius": 0.1, "rotation": [-90, 0, 0], "position": [0, 0.3, 0]},
+          "limitVelocityOverLifetime": {"speed": 3, "dampen": 0.12},
+          "noise": {"strength": 0.4, "frequency": 0.6},
+          "sizeOverLifetime": [[0, 0.6], [0.35, 1], [1, 0.7]],
+          "colorOverLifetime": [{"t": 0, "alpha": 1}, {"t": 0.8, "alpha": 1}, {"t": 1, "alpha": 0}],
+          "rotationOverLifetime": [180, 720],
+          "renderer": {"mode": "Mesh", "mesh": "cube", "material": "ParticleUnlitTransparent", "sortOrder": 8}
+        },
+        {
+          "name": "flat_ring",
+          "main": {"duration": 0.4, "looping": false, "startLifetime": [1.4, 2.0], "startSpeed": [2, 4], "startSize": [0.05, 0.09], "startSize3D": [1, 0.15, 1.6], "startRotation": [0, 360], "startColor": ["#FFCF4A", "#FF8FB8", "#B79BFF", "#FF8A1F", "#62C265", "#3FA655"], "startAlpha": 1.0, "gravityModifier": 0.2, "simulationSpace": "World", "maxParticles": 60},
+          "emission": {"rateOverTime": 0, "bursts": [{"time": 0, "count": 40}, {"time": 0.2, "count": 20}]},
+          "shape": {"type": "Circle", "radius": 0.2, "radiusThickness": 0, "arc": 360, "rotation": [90, 0, 0], "position": [0, 0.5, 0]},
+          "limitVelocityOverLifetime": {"speed": 4, "dampen": 0.25},
+          "sizeOverLifetime": [[0, 1], [1, 0.8]],
+          "colorOverLifetime": [{"t": 0, "alpha": 1}, {"t": 0.75, "alpha": 1}, {"t": 1, "alpha": 0}],
+          "rotationOverLifetime": [180, 720],
+          "renderer": {"mode": "Mesh", "mesh": "cube", "material": "ParticleUnlitTransparent", "sortOrder": 8}
+        }
+      ]
+    },
+    {
+      "id": "timer_low_pulse",
+      "description": "Red ring that pulses out of the timer clock every second while the timer is under 10 s, plus a screen-edge vignette pulse and a text bump. Last 3 s: twice as fast.",
+      "trigger": "Timer < 10.0 s, once on each whole second tick (timer_tick sfx). Parent to the timer frame in a Screen Space Camera canvas (or reproduce with an Image: scale 1.0 to 1.6, alpha 0.55 to 0, easeOut, 0.8 s).",
+      "main": {"duration": 1.0, "looping": true, "startLifetime": 0.8, "startSpeed": 0, "startSize": 1.0, "startRotation": 0, "startColor": ["#FF4B4B"], "startAlpha": 0.55, "gravityModifier": 0, "simulationSpace": "Local", "maxParticles": 3, "sizeUnit": "multiples of the timer frame width (260 px)"},
+      "emission": {"rateOverTime": 0, "bursts": [{"time": 0, "count": 1, "cycles": 0, "interval": 1.0}], "last3Seconds": {"interval": 0.5}},
+      "shape": {"type": "None"},
+      "sizeOverLifetime": [[0, 1.0], [1, 1.6]],
+      "colorOverLifetime": [{"t": 0, "alpha": 0.55}, {"t": 1, "alpha": 0}],
+      "renderer": {"mode": "Billboard", "sprite": "ui_timer_urgent.svg layer pulse_ring", "material": "UI/Default", "sortOrder": 100},
+      "companions": {
+        "vignette": {"colour": "#FF4B4B", "alphaKeys": [[0, 0], [0.25, 0.18], [1, 0]], "ease": "easeInOut", "period": 1.0},
+        "textBump": {"target": "timer text", "scaleKeys": [[0, 1.0], [0.12, 1.12], [0.3, 1.0]], "ease": "easeOut", "period": 1.0},
+        "shake": "Timer frame shakes +-3 px at 14 Hz for 0.25 s after each tick, see ui_styles timerUrgent"
+      }
+    }
+  ],
+  "meshes": {
+    "icosphere0": "Icosphere detail 0 (20 faces), diameter 1.",
+    "sphere": "Unity sphere, diameter 1 (non-uniform startSize3D makes the leaf shape).",
+    "cube": "Unity cube 1x1x1 (startSize3D makes flat confetti, meshRotation makes the diamond sparkle)."
+  },
+  "materials": {
+    "ParticleUnlitTransparent": "Unlit, Surface Transparent, Alpha blend, ZWrite off, vertex colour tint, no texture, no emission."
+  }
+}

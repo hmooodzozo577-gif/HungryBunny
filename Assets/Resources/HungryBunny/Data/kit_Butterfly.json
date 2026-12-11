@@ -1,0 +1,57 @@
+{
+  "asset": "Butterfly",
+  "version": 1,
+  "kind": "decor-animated",
+  "units": "tiles. Pivot = ground centre below the flight path. Flight height 0.55.",
+  "budget": 15,
+  "footprint": [0.3, 0.2],
+  "height": 0.62,
+  "placement": "Outside the walls only, never in the top 2 rows or their margin. Max 2 per maze. Flight loop is 1.0 tile wide, so keep 0.6 tiles clear of the hedge border.",
+  "parts": [
+    {"name":"butterfly_root","primitive":"pivot","parent":null,"pos":[0,0,0],"rot":[0,0,0],"scale":[1,1,1],"color":"#FFFFFF","material":"matte"},
+    {"name":"butterfly_anim","primitive":"pivot","parent":"butterfly_root","pos":[0,0.55,0],"rot":[0,0,0],"scale":[1,1,1],"color":"#FFFFFF","material":"matte"},
+    {"name":"butterfly_body","primitive":"capsule","parent":"butterfly_anim","pos":[0,0,0],"rot":[90,0,0],"scale":[0.03,0.05,0.03],"color":"#5A3A4A","material":"soft"},
+    {"name":"butterfly_head","primitive":"sphere","parent":"butterfly_anim","pos":[0,0.005,0.062],"rot":[0,0,0],"scale":[0.04,0.04,0.04],"color":"#5A3A4A","material":"soft"},
+    {"name":"antenna_l","primitive":"cylinder","parent":"butterfly_anim","pos":[-0.012,0.025,0.085],"rot":[50,0,15],"scale":[0.006,0.03,0.006],"color":"#5A3A4A","material":"matte"},
+    {"name":"antenna_r","primitive":"cylinder","parent":"butterfly_anim","pos":[0.012,0.025,0.085],"rot":[50,0,-15],"scale":[0.006,0.03,0.006],"color":"#5A3A4A","material":"matte"},
+    {"name":"wing_l_pivot","primitive":"pivot","parent":"butterfly_anim","pos":[-0.015,0.005,0.01],"rot":[0,0,-8],"scale":[1,1,1],"color":"#FFFFFF","material":"matte"},
+    {"name":"wing_r_pivot","primitive":"pivot","parent":"butterfly_anim","pos":[0.015,0.005,0.01],"rot":[0,0,8],"scale":[1,1,1],"color":"#FFFFFF","material":"matte"},
+    {"name":"wing_l_up","primitive":"sphere","parent":"wing_l_pivot","pos":[-0.07,0,0.03],"rot":[0,-15,0],"scale":[0.13,0.012,0.1],"color":"#FFB1D0","material":"soft"},
+    {"name":"wing_l_low","primitive":"sphere","parent":"wing_l_pivot","pos":[-0.055,0,-0.05],"rot":[0,15,0],"scale":[0.1,0.012,0.08],"color":"#B9A2FF","material":"soft"},
+    {"name":"wing_r_up","primitive":"sphere","parent":"wing_r_pivot","pos":[0.07,0,0.03],"rot":[0,15,0],"scale":[0.13,0.012,0.1],"color":"#FFB1D0","material":"soft"},
+    {"name":"wing_r_low","primitive":"sphere","parent":"wing_r_pivot","pos":[0.055,0,-0.05],"rot":[0,-15,0],"scale":[0.1,0.012,0.08],"color":"#B9A2FF","material":"soft"}
+  ],
+  "variants": {
+    "PinkViolet": {"overrides": {}},
+    "Yellow": {"overrides": {
+      "wing_l_up":{"color":"#FFD84D"},"wing_r_up":{"color":"#FFD84D"},"wing_l_low":{"color":"#FF9A3C"},"wing_r_low":{"color":"#FF9A3C"}
+    }}
+  },
+  "clips": [
+    {
+      "name": "flap", "loop": true, "duration": 0.25, "layer": "A",
+      "note": "Wing beat 4 Hz. Wings start nearly flat (top view shows the full wing colours) and snap up to 62 degrees.",
+      "events": [],
+      "tracks": [
+        {"part":"wing_l_pivot","property":"localEulerAngles","keys":[{"t":0,"v":[0,0,-8],"ease":"easeInOut"},{"t":0.125,"v":[0,0,-62],"ease":"easeInOut"},{"t":0.25,"v":[0,0,-8],"ease":"linear"}]},
+        {"part":"wing_r_pivot","property":"localEulerAngles","keys":[{"t":0,"v":[0,0,8],"ease":"easeInOut"},{"t":0.125,"v":[0,0,62],"ease":"easeInOut"},{"t":0.25,"v":[0,0,8],"ease":"linear"}]}
+      ]
+    },
+    {
+      "name": "flight", "loop": true, "duration": 6.0, "layer": "B",
+      "note": "Figure-eight path x = 0.5 sin(wt), z = 0.25 sin(2wt), w = 2pi/6, with a 0.05 bob. Yaw is the path heading, so the butterfly faces where it flies.",
+      "events": [],
+      "tracks": [
+        {"part":"butterfly_anim","property":"localPosition","keys":[
+          {"t":0,"v":[0,0.55,0],"ease":"easeInOut"},{"t":0.5,"v":[0.25,0.6,0.2165],"ease":"easeInOut"},{"t":1.0,"v":[0.433,0.55,0.2165],"ease":"easeInOut"},{"t":1.5,"v":[0.5,0.6,0],"ease":"easeInOut"},
+          {"t":2.0,"v":[0.433,0.55,-0.2165],"ease":"easeInOut"},{"t":2.5,"v":[0.25,0.6,-0.2165],"ease":"easeInOut"},{"t":3.0,"v":[0,0.55,0],"ease":"easeInOut"},{"t":3.5,"v":[-0.25,0.6,0.2165],"ease":"easeInOut"},
+          {"t":4.0,"v":[-0.433,0.55,0.2165],"ease":"easeInOut"},{"t":4.5,"v":[-0.5,0.6,0],"ease":"easeInOut"},{"t":5.0,"v":[-0.433,0.55,-0.2165],"ease":"easeInOut"},{"t":5.5,"v":[-0.25,0.6,-0.2165],"ease":"easeInOut"},{"t":6.0,"v":[0,0.55,0],"ease":"linear"}
+        ]},
+        {"part":"butterfly_anim","property":"localEulerAngles","keys":[
+          {"t":0,"v":[0,45,0],"ease":"linear"},{"t":0.5,"v":[0,60,0],"ease":"linear"},{"t":1.0,"v":[0,135,0],"ease":"linear"},{"t":1.5,"v":[0,180,0],"ease":"linear"},{"t":2.0,"v":[0,225,0],"ease":"linear"},{"t":2.5,"v":[0,300,0],"ease":"linear"},
+          {"t":3.0,"v":[0,315,0],"ease":"linear"},{"t":3.5,"v":[0,300,0],"ease":"linear"},{"t":4.0,"v":[0,225,0],"ease":"linear"},{"t":4.5,"v":[0,180,0],"ease":"linear"},{"t":5.0,"v":[0,135,0],"ease":"linear"},{"t":5.5,"v":[0,60,0],"ease":"linear"},{"t":6.0,"v":[0,45,0],"ease":"linear"}
+        ]}
+      ]
+    }
+  ]
+}

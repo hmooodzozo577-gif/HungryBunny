@@ -1,0 +1,21 @@
+{
+  "asset": "Mushroom",
+  "version": 1,
+  "kind": "decor",
+  "units": "tiles. Pivot = ground centre.",
+  "budget": 15,
+  "footprint": [0.3, 0.2],
+  "height": 0.21,
+  "topViewNote": "Red cap with cream spots is the strongest red in the garden, so keep to 1 or 2 per maze, outside the walls.",
+  "parts": [
+    {"name":"mushroom_stem","primitive":"cylinder","parent":null,"pos":[0,0.055,0],"rot":[0,0,0],"scale":[0.07,0.055,0.07],"color":"#F6E7D0","material":"soft"},
+    {"name":"mushroom_cap","primitive":"sphere","parent":null,"pos":[0,0.14,0],"rot":[0,0,0],"scale":[0.2,0.13,0.2],"color":"#E8564A","material":"soft"},
+    {"name":"cap_dot_a","primitive":"sphere","parent":null,"pos":[0.01,0.203,0.02],"rot":[0,0,0],"scale":[0.05,0.02,0.05],"color":"#FFF8EE","material":"soft"},
+    {"name":"cap_dot_b","primitive":"sphere","parent":null,"pos":[-0.06,0.185,-0.04],"rot":[10,0,15],"scale":[0.04,0.018,0.04],"color":"#FFF8EE","material":"soft"},
+    {"name":"cap_dot_c","primitive":"sphere","parent":null,"pos":[0.06,0.182,-0.05],"rot":[10,0,-18],"scale":[0.035,0.016,0.035],"color":"#FFF8EE","material":"soft"},
+    {"name":"mushroom_stem_b","primitive":"cylinder","parent":null,"pos":[0.15,0.03,0.05],"rot":[0,0,0],"scale":[0.04,0.03,0.04],"color":"#F6E7D0","material":"soft"},
+    {"name":"mushroom_cap_b","primitive":"sphere","parent":null,"pos":[0.15,0.075,0.05],"rot":[0,0,0],"scale":[0.11,0.07,0.11],"color":"#E8564A","material":"soft"},
+    {"name":"cap_dot_d","primitive":"sphere","parent":null,"pos":[0.155,0.108,0.055],"rot":[0,0,0],"scale":[0.03,0.012,0.03],"color":"#FFF8EE","material":"soft"}
+  ],
+  "jitter": {"instance":{"rotationY":[0,360],"scale":[0.9,1.2]}}
+}
